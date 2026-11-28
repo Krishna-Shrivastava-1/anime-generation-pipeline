@@ -1,4 +1,4 @@
-name: Transcribe YouTube via Tor (Standalone)
+name: Transcribe YouTube via Tor (High Accuracy)
 
 on:
   workflow_dispatch:
@@ -8,17 +8,9 @@ on:
         required: true
         default: 'https://youtube.com'
       language:
-        description: 'Language code (auto, hi, bn, en, es, etc.)'
+        description: 'Language code (hi, en, bn, or auto)'
         required: true
-        default: 'auto'
-      task:
-        description: 'Mode (transcribe = exact spoken language, translate = translate to English)'
-        required: true
-        type: choice
-        options:
-          - transcribe
-          - translate
-        default: 'transcribe'
+        default: 'hi'
 
 permissions:
   contents: write
@@ -52,11 +44,10 @@ jobs:
         run: |
           pip install yt-dlp faster-whisper requests[socks]
 
-      - name: Run Tor Retry & Whisper Transcription
+      - name: Run Tor Retry & High-Accuracy Whisper
         env:
           VIDEO_URL: ${{ github.event.inputs.youtube_url }}
           LANG_CODE: ${{ github.event.inputs.language }}
-          TASK_MODE: ${{ github.event.inputs.task }}
         run: |
           python - << 'EOF'
           import os
@@ -67,8 +58,7 @@ jobs:
           from faster_whisper import WhisperModel
 
           VIDEO_URL = os.environ.get("VIDEO_URL")
-          LANG_CODE = os.environ.get("LANG_CODE", "auto").strip().lower()
-          TASK_MODE = os.environ.get("TASK_MODE", "transcribe").strip().lower()
+          LANG_CODE = os.environ.get("LANG_CODE", "hi").strip().lower()
           MAX_RETRIES = 15
           AUDIO_FILE = "temp_audio.mp3"
           OUTPUT_FILE = "ytdlp_transcript.txt"
@@ -95,10 +85,14 @@ jobs:
                   current_ip = get_current_tor_ip()
                   print(f"\n--- Attempt {attempt}/{MAX_RETRIES} | Tor Exit IP: {current_ip} ---")
                   
+                  # Prefer original/Hindi audio track if multi-track dubbing exists
+                  format_selector = f"ba[language={LANG_CODE}]/ba" if LANG_CODE not in ("", "auto") else "ba"
+                  
                   cmd = [
                       "yt-dlp",
                       "--proxy", "socks5h://127.0.0.1:9050",
                       "--force-ipv4",
+                      "-f", format_selector,
                       "-x", "--audio-format", "mp3",
                       "-o", "temp_audio.%(ext)s",
                       VIDEO_URL
@@ -119,22 +113,25 @@ jobs:
           if not download_audio_with_tor():
               raise RuntimeError(f"Failed to download audio after {MAX_RETRIES} Tor exit node rotations.")
 
-          print("\n[Whisper] Loading Faster-Whisper 'small' model...")
-          model = WhisperModel("small", device="cpu", compute_type="int8")
+          print("\n[Whisper] Loading Faster-Whisper 'large-v3-turbo' model...")
+          model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 
           target_lang = None if LANG_CODE in ("", "auto") else LANG_CODE
-          print(f"[Whisper] Running '{TASK_MODE}' (language={target_lang or 'auto-detect'})...")
-          
+          prompt = "यह वीडियो हिंदी और English (Hinglish) में है। YouTube, AI, Claude, animation, software." if target_lang == "hi" else None
+
+          print(f"[Whisper] Transcribing with VAD filter (language={target_lang or 'auto'})...")
           segments, info = model.transcribe(
               AUDIO_FILE,
               beam_size=5,
               language=target_lang,
-              task=TASK_MODE
+              vad_filter=True,
+              vad_parameters=dict(min_silence_duration_ms=500),
+              initial_prompt=prompt
           )
 
           lines = [
               f"Source URL: {VIDEO_URL}",
-              f"Mode: {TASK_MODE} | Language: {info.language} (Confidence: {info.language_probability:.2f})",
+              f"Language: {info.language} (Confidence: {info.language_probability:.2f})",
               "-" * 60,
               ""
           ]
@@ -149,7 +146,7 @@ jobs:
 
           if os.path.exists(AUDIO_FILE):
               os.remove(AUDIO_FILE)
-          print(f"\n[Done] Saved transcript to {OUTPUT_FILE}")
+          print(f"\n[Done] Saved clean transcript to {OUTPUT_FILE}")
           EOF
 
       - name: Commit and Push Transcript
@@ -157,5 +154,5 @@ jobs:
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
           git add ytdlp_transcript.txt
-          git commit -m "Add transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
+          git commit -m "Add clean transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
           git push

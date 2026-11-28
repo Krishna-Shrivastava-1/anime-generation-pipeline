@@ -234,3 +234,20 @@ jobs:
               ""
           ]
 
+          with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+              f.write("\n".join(header + lines) + "\n")
+
+          for temp in (RAW_AUDIO, WAV_AUDIO, INFO_FILE):
+              if os.path.exists(temp):
+                  os.remove(temp)
+
+          print(f"\n[Done] Saved transcript to {OUTPUT_FILE}")
+          EOF
+
+      - name: Commit and Push Transcript
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add ytdlp_transcript.txt
+          git commit -m "Add smart transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
+          git push

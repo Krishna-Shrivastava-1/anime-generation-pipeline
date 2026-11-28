@@ -6,7 +6,7 @@ on:
       youtube_url:
         description: 'YouTube Video URL to transcribe'
         required: true
-        default: 'https://youtube.com'
+        default: 'https://www.youtube.com/watch?v=vuuNN0ZEZws'
 
 permissions:
   contents: write
@@ -112,7 +112,6 @@ jobs:
           if not download_audio_with_tor():
               raise RuntimeError(f"Failed to download audio after {MAX_RETRIES} Tor exit node rotations.")
 
-          # 1. Inspect YouTube Metadata for Exact Original Language
           yt_lang = "unknown"
           if os.path.exists(INFO_FILE):
               with open(INFO_FILE, "r", encoding="utf-8") as f:
@@ -126,7 +125,6 @@ jobs:
           lines = []
           model_used = ""
 
-          # 2A. ROUTE 1: HINDI -> IIT Madras IndicWhisper Large-v2 (Pre-converted CTranslate2 int8)
           if yt_lang == "hi":
               from faster_whisper import WhisperModel
               model_id = "digikar/vasista22-whisper-hindi-large-v2-ct2-int8"
@@ -164,7 +162,6 @@ jobs:
                               lines.append(line)
                           phrase_words, phrase_start = [], None
 
-          # 2B. ROUTE 2: ENGLISH (or untagged) -> NVIDIA Parakeet-TDT-0.6B-v2
           elif yt_lang in ("en", "unknown"):
               import onnx_asr
               model_used = "NVIDIA nemo-parakeet-tdt-0.6b-v2"
@@ -200,7 +197,6 @@ jobs:
                   print(text)
                   lines.append(text)
 
-          # 2C. ROUTE 3: OTHER LANGUAGES -> Whisper Large-v3-Turbo
           else:
               from faster_whisper import WhisperModel
               model_used = f"Whisper large-v3-turbo (Auto-routed for '{yt_lang}')"
@@ -226,7 +222,7 @@ jobs:
               ""
           ]
 
-                    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+          with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
               f.write("\n".join(header + lines) + "\n")
 
           for temp in (RAW_AUDIO, WAV_AUDIO, INFO_FILE):
@@ -238,7 +234,7 @@ jobs:
 
       - name: Commit and Push Transcript
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
           git add ytdlp_transcript.txt
           git commit -m "Add smart transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"

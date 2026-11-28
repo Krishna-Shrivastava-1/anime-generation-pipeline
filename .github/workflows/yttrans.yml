@@ -1,4 +1,4 @@
-name: Transcribe YouTube via Tor (High Accuracy)
+name: Transcribe YouTube via Tor (Exact Timestamps)
 
 on:
   workflow_dispatch:
@@ -7,10 +7,6 @@ on:
         description: 'YouTube Video URL to transcribe'
         required: true
         default: 'https://youtube.com'
-      language:
-        description: 'Language code (hi, en, bn, or auto)'
-        required: true
-        default: 'hi'
 
 permissions:
   contents: write
@@ -44,13 +40,13 @@ jobs:
         run: |
           pip install yt-dlp faster-whisper requests[socks]
 
-      - name: Run Tor Retry & High-Accuracy Whisper
+      - name: Run Tor Retry & Exact Word-Timestamp Whisper
         env:
           VIDEO_URL: ${{ github.event.inputs.youtube_url }}
-          LANG_CODE: ${{ github.event.inputs.language }}
         run: |
           python - << 'EOF'
           import os
+          import json
           import time
           import socket
           import subprocess
@@ -58,10 +54,16 @@ jobs:
           from faster_whisper import WhisperModel
 
           VIDEO_URL = os.environ.get("VIDEO_URL")
-          LANG_CODE = os.environ.get("LANG_CODE", "hi").strip().lower()
           MAX_RETRIES = 15
           AUDIO_FILE = "temp_audio.mp3"
+          INFO_FILE = "temp_audio.info.json"
           OUTPUT_FILE = "ytdlp_transcript.txt"
+
+          def format_time(seconds: float) -> str:
+              """Formats seconds into MM:SS.ms (e.g., 08:34.25) for instant jumping."""
+              mins = int(seconds // 60)
+              secs = seconds % 60
+              return f"{mins:02d}:{secs:05.2f}"
 
           def renew_tor_ip():
               try:
@@ -85,14 +87,12 @@ jobs:
                   current_ip = get_current_tor_ip()
                   print(f"\n--- Attempt {attempt}/{MAX_RETRIES} | Tor Exit IP: {current_ip} ---")
                   
-                  # Prefer original/Hindi audio track if multi-track dubbing exists
-                  format_selector = f"ba[language={LANG_CODE}]/ba" if LANG_CODE not in ("", "auto") else "ba"
-                  
                   cmd = [
                       "yt-dlp",
                       "--proxy", "socks5h://127.0.0.1:9050",
                       "--force-ipv4",
-                      "-f", format_selector,
+                      "-f", "ba[format_note*=original]/ba",
+                      "--write-info-json",
                       "-x", "--audio-format", "mp3",
                       "-o", "temp_audio.%(ext)s",
                       VIDEO_URL
@@ -101,7 +101,7 @@ jobs:
                   result = subprocess.run(cmd, capture_output=True, text=True)
                   
                   if result.returncode == 0 and os.path.exists(AUDIO_FILE):
-                      print(f"[Success] Audio downloaded via Tor IP {current_ip}!")
+                      print(f"[Success] Original audio downloaded via Tor IP {current_ip}!")
                       return True
                   else:
                       print(f"[Blocked/Failed] yt-dlp error:\n{result.stderr[-300:]}")
@@ -113,40 +113,84 @@ jobs:
           if not download_audio_with_tor():
               raise RuntimeError(f"Failed to download audio after {MAX_RETRIES} Tor exit node rotations.")
 
+          # 1. Auto-extract original language from YouTube metadata JSON
+          detected_yt_lang = None
+          if os.path.exists(INFO_FILE):
+              with open(INFO_FILE, "r", encoding="utf-8") as f:
+                  meta = json.load(f)
+              raw_lang = meta.get("language")
+              if raw_lang and raw_lang.lower() not in ("none", "na", "und"):
+                  detected_yt_lang = raw_lang.split("-")[0].lower()
+              print(f"[Metadata] YouTube Original Audio Language: {detected_yt_lang or 'Not tagged (will auto-detect)'}")
+
+          # 2. Load Whisper large-v3-turbo
           print("\n[Whisper] Loading Faster-Whisper 'large-v3-turbo' model...")
           model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 
-          target_lang = None if LANG_CODE in ("", "auto") else LANG_CODE
-          prompt = "यह वीडियो हिंदी और English (Hinglish) में है। YouTube, AI, Claude, animation, software." if target_lang == "hi" else None
+          prompt = None
+          if detected_yt_lang == "hi":
+              prompt = "यह वीडियो हिंदी और English (Hinglish) में है। YouTube, AI, Claude, animation, software, stickman."
 
-          print(f"[Whisper] Transcribing with VAD filter (language={target_lang or 'auto'})...")
+          print(f"[Whisper] Transcribing with exact word-level timestamps (language={detected_yt_lang or 'auto'})...")
           segments, info = model.transcribe(
               AUDIO_FILE,
               beam_size=5,
-              language=target_lang,
+              language=detected_yt_lang,
+              word_timestamps=True,        # Compute exact timestamp for EVERY single word
               vad_filter=True,
-              vad_parameters=dict(min_silence_duration_ms=500),
+              vad_parameters=dict(
+                  min_silence_duration_ms=250,  # Break at natural 0.25s speech pauses
+                  max_speech_duration_s=5.0     # Never let a segment exceed 5 seconds
+              ),
               initial_prompt=prompt
           )
 
+          final_lang = detected_yt_lang or info.language
           lines = [
               f"Source URL: {VIDEO_URL}",
-              f"Language: {info.language} (Confidence: {info.language_probability:.2f})",
+              f"Language: {final_lang} (Confidence: {info.language_probability:.2f})",
               "-" * 60,
               ""
           ]
 
+          # Group word-level timestamps into crisp, exact ~2-4 second phrases
           for seg in segments:
-              line = f"[{seg.start:.2f}s -> {seg.end:.2f}s] {seg.text.strip()}"
-              print(line)
-              lines.append(line)
+              if not seg.words:
+                  line = f"[{format_time(seg.start)} | {seg.start:.2f}s] {seg.text.strip()}"
+                  print(line)
+                  lines.append(line)
+                  continue
+
+              phrase_words = []
+              phrase_start = None
+
+              for idx, w in enumerate(seg.words):
+                  if phrase_start is None:
+                      phrase_start = w.start
+                  phrase_words.append(w.word)
+
+                  # Break line on punctuation, pause > 0.35s, or every 7 words
+                  next_word = seg.words[idx + 1] if idx + 1 < len(seg.words) else None
+                  pause_after = (next_word.start - w.end) if next_word else 0
+                  ends_with_punct = w.word.strip()[-1:] in ("।", ".", ",", "?", "!")
+
+                  if ends_with_punct or pause_after > 0.35 or len(phrase_words) >= 7 or next_word is None:
+                      text_chunk = "".join(phrase_words).strip()
+                      if text_chunk:
+                          line = f"[{format_time(phrase_start)} | {phrase_start:.2f}s] {text_chunk}"
+                          print(line)
+                          lines.append(line)
+                      phrase_words = []
+                      phrase_start = None
 
           with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
 
-          if os.path.exists(AUDIO_FILE):
-              os.remove(AUDIO_FILE)
-          print(f"\n[Done] Saved clean transcript to {OUTPUT_FILE}")
+          for temp in (AUDIO_FILE, INFO_FILE):
+              if os.path.exists(temp):
+                  os.remove(temp)
+
+          print(f"\n[Done] Saved exact timestamped transcript to {OUTPUT_FILE}")
           EOF
 
       - name: Commit and Push Transcript
@@ -154,5 +198,5 @@ jobs:
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
           git add ytdlp_transcript.txt
-          git commit -m "Add clean transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
+          git commit -m "Add exact timestamped transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
           git push

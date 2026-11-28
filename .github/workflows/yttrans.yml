@@ -38,7 +38,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install yt-dlp requests[socks] faster-whisper transformers torch onnx-asr[cpu,hub]
+          pip install yt-dlp requests[socks] faster-whisper onnx-asr[cpu,hub]
 
       - name: Auto-Detect Language & Run Best Open-Source Model
         env:
@@ -119,29 +119,21 @@ jobs:
                   meta = json.load(f)
               raw_lang = meta.get("language")
               if raw_lang and raw_lang.lower() not in ("none", "na", "und"):
-                  yt_lang = raw_lang.split("-")[0].lower()
+                  yt_lang = raw_lang.split("-").lower()
 
           print(f"\n[Router] Detected YouTube Original Language: '{yt_lang}'")
 
           lines = []
           model_used = ""
 
-          # 2A. ROUTE 1: HINDI -> Indic / Hindi Fine-Tuned Whisper Large-v3
+          # 2A. ROUTE 1: HINDI -> IIT Madras IndicWhisper Large-v2 (Pre-converted CTranslate2 int8)
           if yt_lang == "hi":
               from faster_whisper import WhisperModel
-              model_used = "collabora/whisper-large-v3-hindi (Hindi/Hinglish Fine-Tuned)"
-              ct2_dir = "whisper-hindi-ct2"
+              model_id = "digikar/vasista22-whisper-hindi-large-v2-ct2-int8"
+              model_used = f"{model_id} (IIT Madras IndicWhisper Hindi)"
               
-              print(f"[Router] Hindi detected! Converting & loading {model_used}...")
-              subprocess.run([
-                  "ct2-transformers-converter",
-                  "--model", "collabora/whisper-large-v3-hindi",
-                  "--output_dir", ct2_dir,
-                  "--quantization", "int8",
-                  "--copy_files", "tokenizer.json", "preprocessor_config.json"
-              ], check=True)
-
-              model = WhisperModel(ct2_dir, device="cpu", compute_type="int8")
+              print(f"[Router] Hindi detected! Loading {model_used}...")
+              model = WhisperModel(model_id, device="cpu", compute_type="int8")
               segments, _ = model.transcribe(
                   RAW_AUDIO,
                   beam_size=5,
@@ -202,13 +194,13 @@ jobs:
                               line = f"[{format_time(phrase_start)} | {phrase_start:.2f}s] {chunk}"
                               print(line)
                               lines.append(line)
-                          phrase, phrase_start = "", None
+                          phrase, phrase_start = [], None
               else:
                   text = result.text if hasattr(result, "text") else str(result)
                   print(text)
                   lines.append(text)
 
-          # 2C. ROUTE 3: OTHER LANGUAGES (e.g., Bengali, Spanish) -> Whisper Large-v3-Turbo
+          # 2C. ROUTE 3: OTHER LANGUAGES -> Whisper Large-v3-Turbo
           else:
               from faster_whisper import WhisperModel
               model_used = f"Whisper large-v3-turbo (Auto-routed for '{yt_lang}')"

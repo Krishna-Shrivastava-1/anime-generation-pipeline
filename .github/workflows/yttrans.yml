@@ -119,7 +119,7 @@ jobs:
                   meta = json.load(f)
               raw_lang = meta.get("language")
               if raw_lang and raw_lang.lower() not in ("none", "na", "und"):
-                        yt_lang = raw_lang.split("-").lower()
+                  yt_lang = raw_lang.split("-")[0].lower()
 
           print(f"\n[Router] Detected YouTube Original Language: '{yt_lang}'")
 
@@ -194,7 +194,7 @@ jobs:
                               line = f"[{format_time(phrase_start)} | {phrase_start:.2f}s] {chunk}"
                               print(line)
                               lines.append(line)
-                          phrase, phrase_start = [], None
+                          phrase, phrase_start = "", None
               else:
                   text = result.text if hasattr(result, "text") else str(result)
                   print(text)
@@ -226,7 +226,7 @@ jobs:
               ""
           ]
 
-          with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+                    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
               f.write("\n".join(header + lines) + "\n")
 
           for temp in (RAW_AUDIO, WAV_AUDIO, INFO_FILE):

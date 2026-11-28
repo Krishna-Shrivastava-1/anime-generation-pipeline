@@ -1,4 +1,4 @@
-name: Transcribe YouTube via Tor (Exact Timestamps)
+name: Smart Auto-Language Transcribe (IndicWhisper + NVIDIA Parakeet)
 
 on:
   workflow_dispatch:
@@ -36,11 +36,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Python dependencies
+      - name: Install Dependencies
         run: |
-          pip install yt-dlp faster-whisper requests[socks]
+          pip install yt-dlp requests[socks] faster-whisper transformers torch onnx-asr[cpu,hub]
 
-      - name: Run Tor Retry & Exact Word-Timestamp Whisper
+      - name: Auto-Detect Language & Run Best Open-Source Model
         env:
           VIDEO_URL: ${{ github.event.inputs.youtube_url }}
         run: |
@@ -51,16 +51,15 @@ jobs:
           import socket
           import subprocess
           import requests
-          from faster_whisper import WhisperModel
 
           VIDEO_URL = os.environ.get("VIDEO_URL")
           MAX_RETRIES = 15
-          AUDIO_FILE = "temp_audio.mp3"
+          RAW_AUDIO = "temp_audio.mp3"
+          WAV_AUDIO = "temp_16k.wav"
           INFO_FILE = "temp_audio.info.json"
           OUTPUT_FILE = "ytdlp_transcript.txt"
 
           def format_time(seconds: float) -> str:
-              """Formats seconds into MM:SS.ms (e.g., 08:34.25) for instant jumping."""
               mins = int(seconds // 60)
               secs = seconds % 60
               return f"{mins:02d}:{secs:05.2f}"
@@ -100,7 +99,7 @@ jobs:
                   
                   result = subprocess.run(cmd, capture_output=True, text=True)
                   
-                  if result.returncode == 0 and os.path.exists(AUDIO_FILE):
+                  if result.returncode == 0 and os.path.exists(RAW_AUDIO):
                       print(f"[Success] Original audio downloaded via Tor IP {current_ip}!")
                       return True
                   else:
@@ -113,90 +112,125 @@ jobs:
           if not download_audio_with_tor():
               raise RuntimeError(f"Failed to download audio after {MAX_RETRIES} Tor exit node rotations.")
 
-          # 1. Auto-extract original language from YouTube metadata JSON
-          detected_yt_lang = None
+          # 1. Inspect YouTube Metadata for Exact Original Language
+          yt_lang = "unknown"
           if os.path.exists(INFO_FILE):
               with open(INFO_FILE, "r", encoding="utf-8") as f:
                   meta = json.load(f)
               raw_lang = meta.get("language")
               if raw_lang and raw_lang.lower() not in ("none", "na", "und"):
-                  detected_yt_lang = raw_lang.split("-")[0].lower()
-              print(f"[Metadata] YouTube Original Audio Language: {detected_yt_lang or 'Not tagged (will auto-detect)'}")
+                  yt_lang = raw_lang.split("-")[0].lower()
 
-          # 2. Load Whisper large-v3-turbo
-          print("\n[Whisper] Loading Faster-Whisper 'large-v3-turbo' model...")
-          model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+          print(f"\n[Router] Detected YouTube Original Language: '{yt_lang}'")
 
-          prompt = None
-          if detected_yt_lang == "hi":
-              prompt = "यह वीडियो हिंदी और English (Hinglish) में है। YouTube, AI, Claude, animation, software, stickman."
+          lines = []
+          model_used = ""
 
-          print(f"[Whisper] Transcribing with exact word-level timestamps (language={detected_yt_lang or 'auto'})...")
-          segments, info = model.transcribe(
-              AUDIO_FILE,
-              beam_size=5,
-              language=detected_yt_lang,
-              word_timestamps=True,        # Compute exact timestamp for EVERY single word
-              vad_filter=True,
-              vad_parameters=dict(
-                  min_silence_duration_ms=250,  # Break at natural 0.25s speech pauses
-                  max_speech_duration_s=5.0     # Never let a segment exceed 5 seconds
-              ),
-              initial_prompt=prompt
-          )
+          # 2A. ROUTE 1: HINDI -> Indic / Hindi Fine-Tuned Whisper Large-v3
+          if yt_lang == "hi":
+              from faster_whisper import WhisperModel
+              model_used = "collabora/whisper-large-v3-hindi (Hindi/Hinglish Fine-Tuned)"
+              ct2_dir = "whisper-hindi-ct2"
+              
+              print(f"[Router] Hindi detected! Converting & loading {model_used}...")
+              subprocess.run([
+                  "ct2-transformers-converter",
+                  "--model", "collabora/whisper-large-v3-hindi",
+                  "--output_dir", ct2_dir,
+                  "--quantization", "int8",
+                  "--copy_files", "tokenizer.json", "preprocessor_config.json"
+              ], check=True)
 
-          final_lang = detected_yt_lang or info.language
-          lines = [
-              f"Source URL: {VIDEO_URL}",
-              f"Language: {final_lang} (Confidence: {info.language_probability:.2f})",
-              "-" * 60,
-              ""
-          ]
+              model = WhisperModel(ct2_dir, device="cpu", compute_type="int8")
+              segments, _ = model.transcribe(
+                  RAW_AUDIO,
+                  beam_size=5,
+                  language="hi",
+                  word_timestamps=True,
+                  vad_filter=True,
+                  vad_parameters=dict(min_silence_duration_ms=250, max_speech_duration_s=5.0),
+                  initial_prompt="यह वीडियो हिंदी और English (Hinglish) में है। YouTube, AI, Claude, animation, software, stickman."
+              )
 
-          # Group word-level timestamps into crisp, exact ~2-4 second phrases
-          for seg in segments:
-              if not seg.words:
+              for seg in segments:
+                  if not seg.words:
+                      lines.append(f"[{format_time(seg.start)} | {seg.start:.2f}s] {seg.text.strip()}")
+                      continue
+                  phrase_words, phrase_start = [], None
+                  for idx, w in enumerate(seg.words):
+                      if phrase_start is None:
+                          phrase_start = w.start
+                      phrase_words.append(w.word)
+                      next_w = seg.words[idx + 1] if idx + 1 < len(seg.words) else None
+                      pause = (next_w.start - w.end) if next_w else 0
+                      punct = w.word.strip()[-1:] in ("।", ".", ",", "?", "!")
+                      if punct or pause > 0.35 or len(phrase_words) >= 7 or next_w is None:
+                          chunk = "".join(phrase_words).strip()
+                          if chunk:
+                              line = f"[{format_time(phrase_start)} | {phrase_start:.2f}s] {chunk}"
+                              print(line)
+                              lines.append(line)
+                          phrase_words, phrase_start = [], None
+
+          # 2B. ROUTE 2: ENGLISH (or untagged) -> NVIDIA Parakeet-TDT-0.6B-v2
+          elif yt_lang in ("en", "unknown"):
+              import onnx_asr
+              model_used = "NVIDIA nemo-parakeet-tdt-0.6b-v2"
+              print(f"[Router] Routing to {model_used}...")
+
+              subprocess.run([
+                  "ffmpeg", "-y", "-i", RAW_AUDIO,
+                  "-ac", "1", "-ar", "16000", WAV_AUDIO
+              ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+              model = onnx_asr.load_model("nemo-parakeet-tdt-0.6b-v2").with_timestamps()
+              result = model.recognize(WAV_AUDIO)
+
+              tokens = getattr(result, "tokens", [])
+              timestamps = getattr(result, "timestamps", [])
+
+              if tokens and timestamps and len(tokens) == len(timestamps):
+                  phrase, phrase_start = "", None
+                  for idx, (tok, ts) in enumerate(zip(tokens, timestamps)):
+                      if phrase_start is None:
+                          phrase_start = ts
+                      phrase += tok
+                      punct = tok.strip()[-1:] in (".", ",", "?", "!")
+                      if punct or len(phrase.split()) >= 8 or idx == len(tokens) - 1:
+                          chunk = phrase.strip()
+                          if chunk:
+                              line = f"[{format_time(phrase_start)} | {phrase_start:.2f}s] {chunk}"
+                              print(line)
+                              lines.append(line)
+                          phrase, phrase_start = "", None
+              else:
+                  text = result.text if hasattr(result, "text") else str(result)
+                  print(text)
+                  lines.append(text)
+
+          # 2C. ROUTE 3: OTHER LANGUAGES (e.g., Bengali, Spanish) -> Whisper Large-v3-Turbo
+          else:
+              from faster_whisper import WhisperModel
+              model_used = f"Whisper large-v3-turbo (Auto-routed for '{yt_lang}')"
+              print(f"[Router] Language '{yt_lang}' detected! Loading {model_used}...")
+              model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+              segments, _ = model.transcribe(
+                  RAW_AUDIO,
+                  beam_size=5,
+                  language=yt_lang,
+                  word_timestamps=True,
+                  vad_filter=True,
+                  vad_parameters=dict(min_silence_duration_ms=250, max_speech_duration_s=5.0)
+              )
+              for seg in segments:
                   line = f"[{format_time(seg.start)} | {seg.start:.2f}s] {seg.text.strip()}"
                   print(line)
                   lines.append(line)
-                  continue
 
-              phrase_words = []
-              phrase_start = None
+          header = [
+              f"Source URL: {VIDEO_URL}",
+              f"YouTube Language: {yt_lang} | Engine: {model_used}",
+              "-" * 65,
+              ""
+          ]
 
-              for idx, w in enumerate(seg.words):
-                  if phrase_start is None:
-                      phrase_start = w.start
-                  phrase_words.append(w.word)
-
-                  # Break line on punctuation, pause > 0.35s, or every 7 words
-                  next_word = seg.words[idx + 1] if idx + 1 < len(seg.words) else None
-                  pause_after = (next_word.start - w.end) if next_word else 0
-                  ends_with_punct = w.word.strip()[-1:] in ("।", ".", ",", "?", "!")
-
-                  if ends_with_punct or pause_after > 0.35 or len(phrase_words) >= 7 or next_word is None:
-                      text_chunk = "".join(phrase_words).strip()
-                      if text_chunk:
-                          line = f"[{format_time(phrase_start)} | {phrase_start:.2f}s] {text_chunk}"
-                          print(line)
-                          lines.append(line)
-                      phrase_words = []
-                      phrase_start = None
-
-          with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-              f.write("\n".join(lines) + "\n")
-
-          for temp in (AUDIO_FILE, INFO_FILE):
-              if os.path.exists(temp):
-                  os.remove(temp)
-
-          print(f"\n[Done] Saved exact timestamped transcript to {OUTPUT_FILE}")
-          EOF
-
-      - name: Commit and Push Transcript
-        run: |
-          git config --local user.email "github-actions[bot]@://github.com"
-          git config --local user.name "github-actions[bot]"
-          git add ytdlp_transcript.txt
-          git commit -m "Add exact timestamped transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
-          git push

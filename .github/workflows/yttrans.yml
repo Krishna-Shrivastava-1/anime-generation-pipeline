@@ -1,0 +1,161 @@
+name: Transcribe YouTube via Tor (Standalone)
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_url:
+        description: 'YouTube Video URL to transcribe'
+        required: true
+        default: 'https://youtube.com'
+      language:
+        description: 'Language code (auto, hi, bn, en, es, etc.)'
+        required: true
+        default: 'auto'
+      task:
+        description: 'Mode (transcribe = exact spoken language, translate = translate to English)'
+        required: true
+        type: choice
+        options:
+          - transcribe
+          - translate
+        default: 'transcribe'
+
+permissions:
+  contents: write
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tor and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tor ffmpeg
+
+      - name: Configure and Start Tor with ControlPort
+        run: |
+          echo "ControlPort 9051" | sudo tee -a /etc/tor/torrc
+          echo "CookieAuthentication 0" | sudo tee -a /etc/tor/torrc
+          sudo service tor restart
+          sleep 5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          pip install yt-dlp faster-whisper requests[socks]
+
+      - name: Run Tor Retry & Whisper Transcription
+        env:
+          VIDEO_URL: ${{ github.event.inputs.youtube_url }}
+          LANG_CODE: ${{ github.event.inputs.language }}
+          TASK_MODE: ${{ github.event.inputs.task }}
+        run: |
+          python - << 'EOF'
+          import os
+          import time
+          import socket
+          import subprocess
+          import requests
+          from faster_whisper import WhisperModel
+
+          VIDEO_URL = os.environ.get("VIDEO_URL")
+          LANG_CODE = os.environ.get("LANG_CODE", "auto").strip().lower()
+          TASK_MODE = os.environ.get("TASK_MODE", "transcribe").strip().lower()
+          MAX_RETRIES = 15
+          AUDIO_FILE = "temp_audio.mp3"
+          OUTPUT_FILE = "ytdlp_transcript.txt"
+
+          def renew_tor_ip():
+              try:
+                  with socket.create_connection(("127.0.0.1", 9051), timeout=5) as s:
+                      s.sendall(b'AUTHENTICATE ""\r\nSIGNAL NEWNYM\r\nQUIT\r\n')
+                      response = s.recv(1024).decode()
+                      print(f"[Tor] Circuit rotated: {response.strip()}")
+              except Exception as e:
+                  print(f"[Tor] Failed to rotate circuit: {e}")
+              time.sleep(6)
+
+          def get_current_tor_ip():
+              try:
+                  proxies = {"http": "socks5h://127.0.0.1:9050", "https": "socks5h://127.0.0.1:9050"}
+                  return requests.get("https://ipify.org", proxies=proxies, timeout=10).text
+              except Exception:
+                  return "Unknown"
+
+          def download_audio_with_tor():
+              for attempt in range(1, MAX_RETRIES + 1):
+                  current_ip = get_current_tor_ip()
+                  print(f"\n--- Attempt {attempt}/{MAX_RETRIES} | Tor Exit IP: {current_ip} ---")
+                  
+                  cmd = [
+                      "yt-dlp",
+                      "--proxy", "socks5h://127.0.0.1:9050",
+                      "--force-ipv4",
+                      "-x", "--audio-format", "mp3",
+                      "-o", "temp_audio.%(ext)s",
+                      VIDEO_URL
+                  ]
+                  
+                  result = subprocess.run(cmd, capture_output=True, text=True)
+                  
+                  if result.returncode == 0 and os.path.exists(AUDIO_FILE):
+                      print(f"[Success] Audio downloaded via Tor IP {current_ip}!")
+                      return True
+                  else:
+                      print(f"[Blocked/Failed] yt-dlp error:\n{result.stderr[-300:]}")
+                      if attempt < MAX_RETRIES:
+                          print("[Retrying] Rotating Tor exit node...")
+                          renew_tor_ip()
+              return False
+
+          if not download_audio_with_tor():
+              raise RuntimeError(f"Failed to download audio after {MAX_RETRIES} Tor exit node rotations.")
+
+          print("\n[Whisper] Loading Faster-Whisper 'small' model...")
+          model = WhisperModel("small", device="cpu", compute_type="int8")
+
+          target_lang = None if LANG_CODE in ("", "auto") else LANG_CODE
+          print(f"[Whisper] Running '{TASK_MODE}' (language={target_lang or 'auto-detect'})...")
+          
+          segments, info = model.transcribe(
+              AUDIO_FILE,
+              beam_size=5,
+              language=target_lang,
+              task=TASK_MODE
+          )
+
+          lines = [
+              f"Source URL: {VIDEO_URL}",
+              f"Mode: {TASK_MODE} | Language: {info.language} (Confidence: {info.language_probability:.2f})",
+              "-" * 60,
+              ""
+          ]
+
+          for seg in segments:
+              line = f"[{seg.start:.2f}s -> {seg.end:.2f}s] {seg.text.strip()}"
+              print(line)
+              lines.append(line)
+
+          with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+
+          if os.path.exists(AUDIO_FILE):
+              os.remove(AUDIO_FILE)
+          print(f"\n[Done] Saved transcript to {OUTPUT_FILE}")
+          EOF
+
+      - name: Commit and Push Transcript
+        run: |
+          git config --local user.email "github-actions[bot]@://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add ytdlp_transcript.txt
+          git commit -m "Add transcript for ${{ github.event.inputs.youtube_url }}" || echo "No changes to commit"
+          git push

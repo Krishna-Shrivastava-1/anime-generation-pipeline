@@ -119,7 +119,7 @@ jobs:
                   meta = json.load(f)
               raw_lang = meta.get("language")
               if raw_lang and raw_lang.lower() not in ("none", "na", "und"):
-                  yt_lang = raw_lang.split("-").lower()
+                        yt_lang = raw_lang.split("-").lower()
 
           print(f"\n[Router] Detected YouTube Original Language: '{yt_lang}'")
 

@@ -1,13 +1,13 @@
 {
   "title": "फ्लाइंग थंडर: वो शांत बम जिसने 10,000 समुराई को चकमा दिया",
-  "topic": "Gripping feudal-era historical warfare YouTube Short under 2 minutes about a clever defender who defeats an army of 10,000 samurai using a delayed-fuse 'Flying Thunder' iron bomb.",
+  "topic": "Gripping feudal-era historical warfare YouTube Short under 2 minutes about a clever defender who defeats an army of 10,000 samurai using a delayed-fuse 'Flying Thunder' iron sphere.",
   "aspect_ratio": "9:16",
   "target_minutes": 1.6,
   "total_beats": 8,
   "total_clips": 32,
   "global_style": {
-    "art_style": "Vertical 9:16 photorealistic cinematic historical war thriller still, shot on 35mm anamorphic lens, shallow depth of field, warm flickering torchlight and bonfire embers contrasted against deep indigo night mist, weathered iron, dark timber, and traditional feudal Japanese armor textures, subtle film grain, rich dramatic color grading. Zero text, logos, or watermarks.",
-    "negative_prompt": "cartoon, 2D illustration, anime, chibi, 3D render, CGI look, overly graphic gore, modern clothing, electric lights, readable text, letters, numbers, logos, watermarks, blurry, distorted faces, extra fingers"
+    "art_style": "Vertical 9:16 photorealistic cinematic historical film still, shot on 35mm lens, shallow depth of field, warm flickering torchlight and campfire glow contrasted against deep blue night mist, weathered iron, dark wood, and traditional feudal Japanese armor textures, subtle film grain, rich dramatic color grading. Zero text, logos, or watermarks.",
+    "negative_prompt": "cartoon, 2D illustration, anime, chibi, 3D render, CGI look, modern clothing, electric lights, readable text, letters, numbers, logos, watermarks, blurry, distorted faces, extra fingers"
   },
   "beats": [
     {
@@ -23,15 +23,15 @@
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
           "scene_context": "Low-angle tracking shot of a heavy blackened iron sphere rolling quietly across dirt toward glowing enemy campfires at night.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic war still, dramatic low-angle close-up of a heavy forged dark iron bomb sphere rolling silently across packed muddy earth at night toward distant glowing enemy campfires, faint wisps of smoke trailing behind, shallow depth of field, 35mm film grain, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic film still, low-angle close-up of a heavy dark cast-iron metal ball rolling across dirt at night toward distant glowing campfires, soft night mist, warm firelight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0002",
           "spoken_text": "लेकिन जानबूझकर पक्का किया कि वो फटे ही नहीं।",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "Close-up of a clever engineer's soot-stained hands carefully sealing a heavy iron sphere without an external lit fuse.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of a feudal craftsman's soot-smudged hands sealing an iron sphere tightly with iron rivets and wax by flickering oil lamp light, no visible burning spark outside, tense focused atmosphere, zero text, logos, or watermarks."
+          "scene_context": "Close-up of a clever craftsman's soot-stained hands carefully sealing a heavy iron sphere shut.",
+          "image_prompt": "Vertical 9:16 photorealistic close-up photo, a craftsman's soot-stained hands sealing a heavy dark round iron ball shut on a wooden table under warm oil lamp light, realistic metal texture, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0003",
@@ -39,15 +39,15 @@
           "spoken_word_count": 12,
           "estimated_spoken_duration": 3.5,
           "scene_context": "Sweeping wide night shot of thousands of samurai war tents, banners, and flickering bonfires stretching outside a fortified stone city wall.",
-          "image_prompt": "Vertical 9:16 photorealistic epic historical still, high-angle shot looking down from a tall stone fortress wall onto a vast ocean of thousands of samurai war tents and hundreds of burning campfires stretching across a dark misty valley before dawn, intimidating scale, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, high-angle view from a stone castle wall looking down at thousands of feudal Japanese war tents and glowing campfires across a dark misty valley at night, dramatic scale, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0004",
           "spoken_text": "और सूरज उगते ही वो पूरा शहर तबाह करने वाले थे।",
           "spoken_word_count": 11,
           "estimated_spoken_duration": 3.2,
-          "scene_context": "Menacing close-up of armored samurai warriors sharpening blades and preparing siege ladders under faint pre-dawn orange light.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, moody medium shot of lacquered armored samurai soldiers gathered around a brazier checking katanas and wooden siege gear with stern expressions as faint pre-dawn cold blue light touches the horizon, dramatic shadows, zero text, logos, or watermarks."
+          "scene_context": "Armored samurai warriors sharpening blades and preparing for dawn around a brazier.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, armored samurai warriors sitting around a glowing fire brazier before dawn checking their traditional swords, cool blue morning mist and warm firelight, zero text, logos, or watermarks."
         }
       ]
     },
@@ -64,15 +64,15 @@
           "spoken_word_count": 8,
           "estimated_spoken_duration": 2.4,
           "scene_context": "Inside a dimly lit command tent, a young inventor holds out the dark iron sphere on a wooden table before a stern garrison captain.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, warm torchlit interior of a medieval military command tent, a weary young East Asian engineer presenting a heavy round iron bomb on a rough timber map table to a grizzled armored commander, tense lighting, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic film still, warm lantern-lit inside of a medieval command tent, a young craftsman placing a heavy round dark iron ball on a wooden map table in front of a stern armored commander, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0006",
           "spoken_text": "तो कप्तान ने गुस्से में उसे वापस फेंक दिया।",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "The furious captain shoves the iron bomb roughly back into the young man's chest across the table.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, furious armored captain inside a dim tent angrily shoving a heavy dark iron sphere back into the stunned young inventor's arms, dramatic motion blur and flying parchment scraps, warm amber lantern light, zero text, logos, or watermarks."
+          "scene_context": "The furious captain shoves the iron sphere roughly back across the wooden table.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, inside a dimly lit war tent, an angry armored commander pushing a heavy round iron ball back across a wooden table toward a surprised young man, warm lantern light, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0007",
@@ -80,15 +80,15 @@
           "spoken_word_count": 11,
           "estimated_spoken_duration": 3.2,
           "scene_context": "Close-up of the captain scoffing in disbelief while pointing dismissively at the silent iron ball.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic portrait still, tight shot of a battle-hardened commander sneering in disbelief, pointing at the silent unlit iron ball resting in the young man's hands, deep shadows on his scarred face, 35mm anamorphic lens, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic portrait still, close-up of a strict armored commander frowning and pointing dismissively at a plain round iron ball held in the young man's hands, dramatic shadows, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0008",
           "spoken_text": "कप्तान गरज पड़ा, निकल जाओ मेरे तंबू से!",
           "spoken_word_count": 8,
           "estimated_spoken_duration": 2.6,
-          "scene_context": "Dramatic wide shot of the captain shouting and pointing toward the open tent flap as the inventor retreats into the dark.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic shot inside the command tent as the furious captain stands towering and pointing toward the open canvas tent exit while the young inventor steps backward clutching the iron sphere in silhouette, zero text, logos, or watermarks."
+          "scene_context": "Dramatic wide shot of the captain shouting and pointing toward the open tent flap as the young man retreats into the dark.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, inside a war tent at night, an angry commander pointing toward the open tent doorway while the young man steps backward holding the dark iron ball, dramatic lantern shadows, zero text, logos, or watermarks."
         }
       ]
     },
@@ -105,7 +105,7 @@
           "spoken_word_count": 5,
           "estimated_spoken_duration": 1.8,
           "scene_context": "Close-up of the young inventor's determined eyes in the dark as he grips the iron sphere tightly.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of the young inventor's resolute eyes glowing faintly in warm ember light outside the tent, jaw clenched with quiet determination as he holds the dark iron bomb, shallow depth of field, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic close-up portrait, a determined young man at night holding a heavy dark iron ball near his chest, warm firelight glowing on his face, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0010",
@@ -113,7 +113,7 @@
           "spoken_word_count": 6,
           "estimated_spoken_duration": 2.0,
           "scene_context": "Quiet shot of the captain fast asleep leaning in his chair while the inventor slips past the tent curtain.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dimly lit command tent at midnight showing the exhausted armored captain fast asleep slumped in a wooden chair while the young inventor quietly slips out behind the hanging canvas curtain, cold moonlight and low candle glow, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic film still, dimly lit command tent at midnight, the armored commander sleeping in a wooden chair while the young man quietly sneaks past the tent curtain, cool moonlight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0011",
@@ -121,15 +121,15 @@
           "spoken_word_count": 8,
           "estimated_spoken_duration": 2.5,
           "scene_context": "Stealthy shot of the inventor squeezing through a heavy wooden fortress side-gate into the foggy night outside.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, atmospheric stealth shot of a lone cloaked figure slipping silently through a cracked-open heavy timber and iron postern gate in a stone fortress wall into thick midnight fog, holding a round dark object, zero text, logos, or watermarks."
+          "image_prompt": "Vertical 9:16 photorealistic film still, lone cloaked young man slipping quietly through a half-open heavy wooden castle gate into midnight fog, holding a dark round iron ball, moonlight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0012",
           "spoken_text": "और उस लोहे के गोले को दुश्मन के कैंप की तरफ़ लुढ़का दिया।",
           "spoken_word_count": 13,
           "estimated_spoken_duration": 3.7,
-          "scene_context": "Crouching in tall dark grass outside the enemy perimeter, he gives the iron sphere a firm push down a gentle slope toward campfires.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, low shot from behind tall wild grass at night as a crouched figure pushes a heavy dark iron bomb down a gentle dirt incline toward a sprawling samurai encampment glowing with warm bonfires ahead, zero text, logos, or watermarks."
+          "scene_context": "Crouching in tall dark grass outside the enemy perimeter, he rolls the iron sphere down a slope toward campfires.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, crouched figure hiding in tall dark grass at night pushing a heavy dark iron ball down a dirt hill toward distant glowing campfires, zero text, logos, or watermarks."
         }
       ]
     },
@@ -145,32 +145,32 @@
           "spoken_text": "गोला कैंप की एक आग के पास जाकर रुका,",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "The heavy iron sphere bumps to a halt right next to a crackling samurai campfire, casting glowing orange reflections on its metal.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, ground-level close-up of a dark pitted iron sphere coming to a dead stop in dirt beside a blazing wooden campfire inside a samurai camp, bright orange flames reflecting on the curved metal, sparks drifting in the air, zero text, logos, or watermarks."
+          "scene_context": "The heavy iron sphere stops right next to a crackling samurai campfire, casting glowing orange reflections on its metal.",
+          "image_prompt": "Vertical 9:16 photorealistic close-up photo, a heavy dark cast-iron ball resting on dirt right beside a crackling campfire at night, bright orange firelight reflecting on the metal surface, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0014",
           "spoken_text": "और आसपास के सारे पहरेदार जान बचाने को ज़मीन पर कूद पड़े।",
           "spoken_word_count": 12,
           "estimated_spoken_duration": 3.4,
-          "scene_context": "Panicked samurai guards dive flat onto the dirt covering their heads and ears in fear of an explosion.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, chaotic motion shot of startled samurai guards in dark armor diving sideways onto the dusty ground with hands pressed over their helmets and ears beside a roaring campfire, kicked-up dust illuminated by orange firelight, zero text, logos, or watermarks."
+          "scene_context": "Startled samurai guards dive flat onto the dirt covering their heads in fear.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, startled samurai guards in dark armor diving sideways onto the dusty ground and covering their helmets near a glowing campfire, kicked-up dust in orange firelight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0015",
           "spoken_text": "मगर कई पल बीत गए, कोई धमाका नहीं हुआ।",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "Eerie stillness as the guards peek cautiously from the ground at the silent, motionless iron ball.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic suspense still, tense wide shot of fallen samurai guards slowly lifting their heads from the dirt in utter confusion, staring at the completely silent, harmless-looking iron sphere resting untouched by the quiet crackling fire, zero text, logos, or watermarks."
+          "scene_context": "Stillness as the guards peek cautiously from the ground at the silent, motionless iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, samurai guards lying on the dirt slowly lifting their heads in confusion, staring at the quiet dark iron ball sitting still beside the campfire, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0016",
           "spoken_text": "एक सिपाही रेंगकर पास आया, और उसे उठाकर हिलाने लगा।",
           "spoken_word_count": 10,
           "estimated_spoken_duration": 3.0,
-          "scene_context": "One curious samurai creeps forward, cautiously lifts the heavy iron ball, and shakes it near his ear.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, medium shot of a curious armored samurai kneeling by the campfire, holding the heavy soot-black iron sphere with both hands near his ear and tilting his head suspiciously as other guards watch cautiously in the background, zero text, logos, or watermarks."
+          "scene_context": "One curious samurai creeps forward, lifts the heavy iron ball, and shakes it near his ear.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, curious armored samurai kneeling by a campfire holding a heavy dark iron ball near his ear to listen, tilting his head while other guards watch, zero text, logos, or watermarks."
         }
       ]
     },
@@ -186,32 +186,32 @@
           "spoken_text": "ये फुस्स था, मगर इतना कसकर बंद था कि अंदर ज़रूर कुछ कीमती होगा।",
           "spoken_word_count": 14,
           "estimated_spoken_duration": 4.0,
-          "scene_context": "Extreme close-up of the sealed iron seam as the soldier inspects it greedily in warm firelight.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of the soldier's rough hands turning the heavily riveted, tightly sealed iron ball in glowing firelight, curious greedy glint in his eyes reflected from the campfire, shallow depth of field, zero text, logos, or watermarks."
+          "scene_context": "Close-up of the sealed iron seam as the soldier inspects it curiously in warm firelight.",
+          "image_prompt": "Vertical 9:16 photorealistic close-up photo, a soldier's rough hands turning a tightly sealed dark metal ball in warm orange campfire light, curious glint in his eyes, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0018",
           "spoken_text": "उसने पूरी ताक़त से अपनी तलवार दे मारी, और तलवार बीच से टूट गई!",
           "spoken_word_count": 14,
           "estimated_spoken_duration": 4.0,
-          "scene_context": "Dynamic freeze-frame of a samurai katana striking the iron sphere with sparks flying as the steel blade snaps in half.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, dramatic close-up impact shot of a curved steel katana slamming into the iron sphere on the dirt, bright orange sparks bursting at contact as the katana blade snaps cleanly in half mid-air, high shutter speed freeze frame, zero text, logos, or watermarks."
+          "scene_context": "A samurai katana strikes the heavy iron sphere with sparks flying as the steel blade snaps in half.",
+          "image_prompt": "Vertical 9:16 photorealistic action still, close-up of a curved steel samurai sword hitting a heavy dark iron ball on dirt, bright orange sparks flying as the steel blade snaps in half in mid-air, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0019",
           "spoken_text": "देखते ही देखते पूरा कैंप वहाँ इकट्ठा हो गया,",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "Dense crowd of dozens of curious samurai warriors pressing tightly in a circle around the mysterious iron ball.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic crowd still, high-angle shot inside the samurai camp showing dozens of armored warriors crowding shoulder-to-shoulder in a tight excited ring around a flickering bonfire, all staring down at the mysterious iron sphere in the center, zero text, logos, or watermarks."
+          "scene_context": "Dense crowd of dozens of curious samurai warriors pressing tightly in a circle around the iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic crowd still, high-angle night shot inside a samurai camp showing dozens of armored warriors crowding shoulder-to-shoulder around a bonfire looking down at a round iron ball in the center, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0020",
           "spoken_text": "और सब शर्तें लगाने लगे कि कौन इसे तोड़ पाएगा।",
           "spoken_word_count": 10,
           "estimated_spoken_duration": 2.9,
-          "scene_context": "Samurai soldiers laughing, gesturing, and placing coins and bets in excitement around the circle.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, lively close-to-medium shot of rowdy samurai warriors grinning, shouting, and tossing small bronze coins onto a cloth on the ground in playful wagering around the campfire at night, warm dramatic contrast, zero text, logos, or watermarks."
+          "scene_context": "Samurai soldiers laughing, gesturing, and placing coins in excitement around the circle.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, rowdy samurai warriors laughing and tossing small antique bronze coins onto a cloth on the ground while placing friendly bets around a campfire at night, zero text, logos, or watermarks."
         }
       ]
     },
@@ -227,32 +227,32 @@
           "spoken_text": "एक के बाद एक कई योद्धा उस पर वार करते रहे।",
           "spoken_word_count": 11,
           "estimated_spoken_duration": 3.1,
-          "scene_context": "Action shot of another warrior swinging a heavy wooden club onto the stubborn iron sphere while others cheer.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, low-angle shot of an armored samurai swinging a heavy iron-studded war club downward at the dark sphere while cheering soldiers lean in from all sides under torchlight, sparks and dust flying, zero text, logos, or watermarks."
+          "scene_context": "Another warrior swings a heavy wooden mallet onto the stubborn iron sphere while others cheer.",
+          "image_prompt": "Vertical 9:16 photorealistic action still, low-angle shot of an armored samurai swinging a heavy wooden mallet downward at a dark iron ball on the dirt while cheering soldiers watch by torchlight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0022",
           "spoken_text": "आख़िर उस लोहे के गोले के अंदर था क्या?",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "Mysterious macro shot of the dented iron shell glowing softly in firelight, hinting at a hidden mechanism inside.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic macro shot of the heavily dented dark iron sphere resting on trampled earth, warm firelight casting sharp highlights over sword scratches on the shell, deep moody shadows, zero text, logos, or watermarks."
+          "scene_context": "Macro shot of the dented iron shell glowing softly in firelight.",
+          "image_prompt": "Vertical 9:16 photorealistic macro photo, close-up of a scratched and dented dark iron ball resting on dirt, warm orange firelight catching the rough metal surface, moody shadows, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0023",
           "spoken_text": "दरअसल, इस हथियार का नाम था फ्लाइंग थंडर।",
           "spoken_word_count": 8,
           "estimated_spoken_duration": 2.6,
-          "scene_context": "Atmospheric cutaway-style dramatic studio shot of an ancient black-powder iron bomb device resting on dark wood.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic moody close-up of an ancient East Asian iron casing bomb sitting beside raw black gunpowder granules and hemp cord on a dark wooden workbench under a single warm candle glow, museum-grade realism, zero text, logos, or watermarks."
+          "scene_context": "Moody still life of an antique sealed iron sphere resting on dark timber beside hemp twine.",
+          "image_prompt": "Vertical 9:16 photorealistic still life photo, an antique dark forged iron sphere sitting beside a coil of brown hemp twine on an old wooden workbench under warm candlelight, deep shadows, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0024",
           "spoken_text": "इसके भीतर लकड़ी की एक छोटी नली पर बाती धागे की चरखी की तरह लिपटी थी।",
           "spoken_word_count": 16,
           "estimated_spoken_duration": 4.5,
-          "scene_context": "Macro close-up of a small carved wooden hollow spool tightly coiled round and round with thick braided hemp fuse cord.",
-          "image_prompt": "Vertical 9:16 photorealistic macro still, extreme close-up of a small carved bamboo and hardwood tube coiled tightly in neat spiral layers with braided dark hemp fuse cord like thread on a wooden spool, surrounded by coarse black gunpowder grains in warm tungsten light, zero text, logos, or watermarks."
+          "scene_context": "Close-up of a small wooden tube tightly wrapped with thick braided brown twine like a thread spool.",
+          "image_prompt": "Vertical 9:16 photorealistic close-up photo of a small antique bamboo tube wrapped neatly in spiral layers with thick brown hemp string like a sewing spool, resting inside a dark wooden bowl under warm candle light, shallow depth of field, zero text, logos, or watermarks."
         }
       ]
     },
@@ -268,32 +268,32 @@
           "spoken_text": "यानी कुछ ही सेकंड में जल जाने के बजाय,",
           "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "Macro shot of a glowing red ember creeping slowly along one coil of braided hemp fuse.",
-          "image_prompt": "Vertical 9:16 photorealistic macro still, intense close-up of a tiny glowing orange-red ember slowly smoldering along a tightly wound spiral of braided rope fuse in dark interior shadows, delicate curl of gray smoke rising, shallow depth of field, zero text, logos, or watermarks."
+          "scene_context": "Macro shot of a glowing red ember creeping slowly along coiled hemp twine.",
+          "image_prompt": "Vertical 9:16 photorealistic macro photo, close-up of a tiny glowing orange ember slowly burning along a thick brown hemp rope wound around a small wooden spool in dim lantern light, thin wisp of gray smoke, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0026",
           "spoken_text": "चिंगारी तब से लगातार उसी नली के चारों तरफ़ घूम-घूमकर रेंग रही थी।",
           "spoken_word_count": 13,
           "estimated_spoken_duration": 3.8,
-          "scene_context": "Close-up of the burning spark tracing around the coiled wooden spool just millimeters away from the dark powder chamber.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic macro still, tight shot of the glowing smoldering fuse spark creeping around the final spiral turns of the small wooden tube inside a dark iron cavity, faint ember light illuminating nearby iron walls and powder dust, zero text, logos, or watermarks."
+          "scene_context": "Close-up of the glowing spark tracing around the coiled bamboo spool in the dark.",
+          "image_prompt": "Vertical 9:16 photorealistic close-up photo, a small glowing red spark traveling slowly along coiled brown twine wrapped around a rustic bamboo cylinder in the dark, faint warm ember light and thin smoke, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0027",
           "spoken_text": "दुश्मन की पूरी भीड़ अनजाने में उसी मौत के गोले को घेरकर खड़ी थी,",
           "spoken_word_count": 14,
           "estimated_spoken_duration": 4.0,
-          "scene_context": "Wide shot of the oblivious cheering crowd of samurai packed tightly around the ticking iron sphere at night.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic wide-angle shot of hundreds of laughing armored samurai crowded tightly shoulder-to-shoulder around the central bonfire staring excitedly at the iron bomb on the ground, completely unaware of the impending blast, zero text, logos, or watermarks."
+          "scene_context": "Wide shot of the oblivious cheering crowd of samurai packed tightly around the iron ball at night.",
+          "image_prompt": "Vertical 9:16 photorealistic wide still, hundreds of smiling armored samurai crowded tightly shoulder-to-shoulder around a central campfire at night staring excitedly at the small iron ball on the dirt, warm firelight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0028",
           "spoken_text": "और अंदर भरा बारूद बस एक चिंगारी के इंतज़ार में था।",
           "spoken_word_count": 11,
           "estimated_spoken_duration": 3.2,
-          "scene_context": "Extreme close-up of the final millimeter of burning fuse touching a pile of dark black gunpowder.",
-          "image_prompt": "Vertical 9:16 photorealistic macro thriller still, razor-sharp extreme close-up of a bright glowing spark on the last charred tip of hemp cord poised a fraction of a millimeter above dense coarse black gunpowder grains in total darkness, extreme tension, zero text, logos, or watermarks."
+          "scene_context": "Extreme close-up of the final millimeter of glowing cord touching dark fine powder.",
+          "image_prompt": "Vertical 9:16 photorealistic macro photo, a tiny glowing orange spark at the tip of a charred brown string just millimeters above a dark pile of fine black charcoal dust in warm candlelight, dramatic shadows, zero text, logos, or watermarks."
         }
       ]
     },
@@ -309,32 +309,32 @@
           "spoken_text": "तभी कैंप का सबसे भीमकाय योद्धा आगे आया,",
           "spoken_word_count": 8,
           "estimated_spoken_duration": 2.5,
-          "scene_context": "A massive, towering samurai warrior parts the crowd and steps up menacingly into the firelight.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, imposing low-angle shot of a huge broad-shouldered samurai warrior in heavy dark armor stepping through the parting crowd into bright orange firelight, confident grim smirk on his face, zero text, logos, or watermarks."
+          "scene_context": "A massive, towering samurai warrior parts the crowd and steps into the firelight.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, imposing low-angle shot of a huge broad-shouldered samurai warrior in heavy dark armor stepping through the parting crowd into bright orange campfire light, confident smirk, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0030",
           "spoken_text": "और उसने भारी लोहे का हथौड़ा अपने सिर के ऊपर उठाया।",
           "spoken_word_count": 11,
           "estimated_spoken_duration": 3.2,
-          "scene_context": "Heroic low-angle silhouette of the giant warrior hoisting a massive heavy iron sledgehammer high above his head.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic low-angle shot of the colossal samurai gripping a massive heavy iron war-hammer raised high above his helmeted head against the dark night sky, firelight rim-lighting his muscles and armor while cheering troops watch, zero text, logos, or watermarks."
+          "scene_context": "Low-angle silhouette of the giant warrior lifting a heavy blacksmith sledgehammer high above his head.",
+          "image_prompt": "Vertical 9:16 photorealistic film still, dramatic low-angle shot of a colossal samurai gripping a heavy blacksmith sledgehammer raised high above his helmet against the dark night sky, orange firelight rim-lighting his armor while soldiers watch, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0031",
           "spoken_text": "जैसे ही वो हथौड़ा नीचे मारने वाला था,",
           "spoken_word_count": 8,
           "estimated_spoken_duration": 2.4,
-          "scene_context": "Split-second tension close-up as the warrior strains to swing the heavy hammer downward toward the iron ball.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, intense split-second close-up of the giant warrior gritting his teeth as his arms begin swinging the massive iron hammer downward toward the small dark sphere on the ground below, dramatic torchlit suspense, zero text, logos, or watermarks."
+          "scene_context": "Split-second tension close-up as the giant swings the heavy hammer downward toward the iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic action still, intense close-up of the giant armored warrior gritting his teeth as his arms swing the heavy blacksmith hammer downward toward the small dark iron ball on the ground below, warm torchlight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0032",
           "spoken_text": "वो रेंगती हुई चिंगारी आख़िरकार बारूद तक पहुँच ही गई!",
           "spoken_word_count": 10,
           "estimated_spoken_duration": 3.2,
-          "scene_context": "Blinding orange-white flash of gunpowder igniting from the center of the iron sphere right beneath the descending hammer.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic explosion still, dramatic split-second flash of blinding fiery orange-white light erupting from cracking seams of the iron bomb right on the camp ground as the heavy hammer freezes inches above it, shockwave dust ring and flying embers, zero text, logos, or watermarks."
+          "scene_context": "Blinding orange-white flash of gunpowder igniting from the iron sphere right beneath the descending hammer.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, sudden bright flash of golden orange sparks and glowing firelight bursting outward from beneath a dark iron ball on the dusty camp ground just as a heavy hammer approaches from above, swirling dust and embers, zero text, logos, or watermarks."
         }
       ]
     }

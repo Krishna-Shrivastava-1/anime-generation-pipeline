@@ -1,381 +1,340 @@
 {
-  "title": "समुद्र के बीच याट पर कत्ल: 4 संदिग्ध और 1 अनदेखा राज़",
-  "topic": "Interactive, high-difficulty Hindi murder mystery YouTube Short under 2 minutes set on a luxury midnight yacht with 4 suspects, strong red herrings, and a subtle observation-based logical contradiction.",
+  "title": "फ्लाइंग थंडर: वो शांत बम जिसने 10,000 समुराई को चकमा दिया",
+  "topic": "Gripping feudal-era historical warfare YouTube Short under 2 minutes about a clever defender who defeats an army of 10,000 samurai using a delayed-fuse 'Flying Thunder' iron bomb.",
   "aspect_ratio": "9:16",
-  "target_minutes": 1.7,
-  "total_beats": 9,
-  "total_clips": 36,
+  "target_minutes": 1.6,
+  "total_beats": 8,
+  "total_clips": 32,
   "global_style": {
-    "art_style": "Vertical 9:16 photorealistic cinematic maritime neo-noir thriller still, shot on 35mm anamorphic lens, shallow depth of field, warm mahogany cabin tungsten lamp lighting contrasted against deep midnight ocean blues and cold sea mist, polished brass and glass textures, subtle film grain, rich dramatic color grading. Zero text, logos, or watermarks.",
-    "negative_prompt": "cartoon, 2D illustration, anime, chibi, 3D render, CGI look, gore, overly graphic wounds, readable text, letters, numbers, logos, watermarks, blurry, distorted faces, extra fingers"
+    "art_style": "Vertical 9:16 photorealistic cinematic historical war thriller still, shot on 35mm anamorphic lens, shallow depth of field, warm flickering torchlight and bonfire embers contrasted against deep indigo night mist, weathered iron, dark timber, and traditional feudal Japanese armor textures, subtle film grain, rich dramatic color grading. Zero text, logos, or watermarks.",
+    "negative_prompt": "cartoon, 2D illustration, anime, chibi, 3D render, CGI look, overly graphic gore, modern clothing, electric lights, readable text, letters, numbers, logos, watermarks, blurry, distorted faces, extra fingers"
   },
   "beats": [
     {
       "beat_id": "B0001",
-      "narration": "बीच समंदर में तैरती एक आलीशान याट, टूटी हुई घड़ी, और करोड़पति सिद्धार्थ मल्होत्रा का रहस्यमयी कत्ल— इस पहेली को सुलझाना इस बार बिल्कुल आसान नहीं होगा।",
-      "word_count": 27,
-      "estimated_duration": 9.2,
-      "is_scene_bridge": false,
+      "narration": "उसने दुश्मन के कैंप में बम लुढ़का तो दिया, लेकिन जानबूझकर पक्का किया कि वो फटे ही नहीं। बाहर शहर की दीवारों पर दस हज़ार समुराई डेरा डाले बैठे थे, और सूरज उगते ही वो पूरा शहर तबाह करने वाले थे।",
+      "word_count": 41,
+      "estimated_duration": 12.1,
+      "is_scene_bridge": true,
       "clips": [
         {
           "clip_id": "C0001",
-          "spoken_text": "बीच समंदर में तैरती एक आलीशान याट,",
-          "spoken_word_count": 7,
-          "estimated_spoken_duration": 2.3,
-          "scene_context": "Aerial cinematic night shot of a sleek white luxury superyacht gliding across dark open ocean waves.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic high-angle shot of an opulent illuminated white luxury superyacht isolated in vast pitch-black open ocean waters at night, warm deck lights reflecting across dark ripples and sea mist, moody moonlight, 35mm anamorphic lens, zero text, logos, or watermarks."
+          "spoken_text": "उसने दुश्मन के कैंप में बम लुढ़का तो दिया,",
+          "spoken_word_count": 9,
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "Low-angle tracking shot of a heavy blackened iron sphere rolling quietly across dirt toward glowing enemy campfires at night.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic war still, dramatic low-angle close-up of a heavy forged dark iron bomb sphere rolling silently across packed muddy earth at night toward distant glowing enemy campfires, faint wisps of smoke trailing behind, shallow depth of field, 35mm film grain, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0002",
-          "spoken_text": "टूटी हुई घड़ी,",
-          "spoken_word_count": 3,
-          "estimated_spoken_duration": 1.3,
-          "scene_context": "Extreme close-up of a shattered gold luxury wristwatch lying on polished mahogany wood.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, macro close-up of a shattered gold luxury wristwatch with cracked crystal glass resting on dark glossy mahogany floorboards, warm cabin lamp reflections glinting off broken glass shards, shallow depth of field, zero text, logos, or watermarks."
+          "spoken_text": "लेकिन जानबूझकर पक्का किया कि वो फटे ही नहीं।",
+          "spoken_word_count": 9,
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "Close-up of a clever engineer's soot-stained hands carefully sealing a heavy iron sphere without an external lit fuse.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of a feudal craftsman's soot-smudged hands sealing an iron sphere tightly with iron rivets and wax by flickering oil lamp light, no visible burning spark outside, tense focused atmosphere, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0003",
-          "spoken_text": "और करोड़पति सिद्धार्थ मल्होत्रा का रहस्यमयी कत्ल—",
-          "spoken_word_count": 7,
-          "estimated_spoken_duration": 2.4,
-          "scene_context": "Moody low-angle view inside a luxurious yacht master cabin showing a fallen wealthy man's silhouette.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic noir still, dramatic low-angle shot inside an upscale yacht master cabin with dark wood paneling and brass portholes, motionless silhouette of an older wealthy Indian man in a dark dinner jacket lying beside a leather desk chair, moody shadows without graphic gore, zero text, logos, or watermarks."
+          "spoken_text": "बाहर शहर की दीवारों पर दस हज़ार समुराई डेरा डाले बैठे थे,",
+          "spoken_word_count": 12,
+          "estimated_spoken_duration": 3.5,
+          "scene_context": "Sweeping wide night shot of thousands of samurai war tents, banners, and flickering bonfires stretching outside a fortified stone city wall.",
+          "image_prompt": "Vertical 9:16 photorealistic epic historical still, high-angle shot looking down from a tall stone fortress wall onto a vast ocean of thousands of samurai war tents and hundreds of burning campfires stretching across a dark misty valley before dawn, intimidating scale, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0004",
-          "spoken_text": "इस पहेली को सुलझाना इस बार बिल्कुल आसान नहीं होगा।",
-          "spoken_word_count": 10,
+          "spoken_text": "और सूरज उगते ही वो पूरा शहर तबाह करने वाले थे।",
+          "spoken_word_count": 11,
           "estimated_spoken_duration": 3.2,
-          "scene_context": "Tense group silhouette of four stylishly dressed passengers standing apart in a dimly lit yacht lounge.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, atmospheric wide interior shot of a luxury yacht lounge at night where four shadowy well-dressed suspects stand silently in separate corners under warm brass sconces, dark ocean visible through wide windows behind them, intense suspense, zero text, logos, or watermarks."
+          "scene_context": "Menacing close-up of armored samurai warriors sharpening blades and preparing siege ladders under faint pre-dawn orange light.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, moody medium shot of lacquered armored samurai soldiers gathered around a brazier checking katanas and wooden siege gear with stern expressions as faint pre-dawn cold blue light touches the horizon, dramatic shadows, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0002",
-      "narration": "रात साढ़े नौ बजे सिद्धार्थ अकेले ऊपरी डेक पर टहल रहे थे। तभी तेज हवा से उनका इकलौता चश्मा फिसलकर समंदर में गिर गया। याट पर दूसरा चश्मा था ही नहीं— और बिना चश्मे के उन्हें एक अक्षर भी पढ़ना नामुमकिन था।",
-      "word_count": 42,
-      "estimated_duration": 13.0,
+      "narration": "जब उसने अपना बनाया बम कप्तान को दिखाया, तो कप्तान ने गुस्से में उसे वापस फेंक दिया। भला ऐसा भी कोई बम होता है जो फटे ही ना? कप्तान गरज पड़ा, निकल जाओ मेरे तंबू से!",
+      "word_count": 36,
+      "estimated_duration": 10.9,
       "is_scene_bridge": true,
       "clips": [
         {
           "clip_id": "C0005",
-          "spoken_text": "रात साढ़े नौ बजे सिद्धार्थ अकेले ऊपरी डेक पर टहल रहे थे।",
-          "spoken_word_count": 12,
-          "estimated_spoken_duration": 3.6,
-          "scene_context": "Side profile of Siddharth wearing thin spectacles walking alone along the windy upper yacht railing at night.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, medium shot of a distinguished 55-year-old silver-haired Indian billionaire wearing thick horn-rimmed prescription eyeglasses and a dark cashmere coat walking alone beside the sleek stainless railing of an upper yacht deck at night, wind ruffling his hair, cool ocean moonlight, zero text, logos, or watermarks."
+          "spoken_text": "जब उसने अपना बनाया बम कप्तान को दिखाया,",
+          "spoken_word_count": 8,
+          "estimated_spoken_duration": 2.4,
+          "scene_context": "Inside a dimly lit command tent, a young inventor holds out the dark iron sphere on a wooden table before a stern garrison captain.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, warm torchlit interior of a medieval military command tent, a weary young East Asian engineer presenting a heavy round iron bomb on a rough timber map table to a grizzled armored commander, tense lighting, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0006",
-          "spoken_text": "तभी तेज हवा से उनका इकलौता चश्मा फिसलकर समंदर में गिर गया।",
-          "spoken_word_count": 12,
-          "estimated_spoken_duration": 3.6,
-          "scene_context": "Dynamic action close-up of his spectacles slipping off his face in a sudden sea gust over the dark water.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic close-up motion shot of horn-rimmed eyeglasses slipping mid-air past the yacht railing into the dark churning ocean spray below as a man lunges unsuccessfully to catch them, cold blue moonlight and warm deck lights, 35mm film grain, zero text, logos, or watermarks."
+          "spoken_text": "तो कप्तान ने गुस्से में उसे वापस फेंक दिया।",
+          "spoken_word_count": 9,
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "The furious captain shoves the iron bomb roughly back into the young man's chest across the table.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, furious armored captain inside a dim tent angrily shoving a heavy dark iron sphere back into the stunned young inventor's arms, dramatic motion blur and flying parchment scraps, warm amber lantern light, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0007",
-          "spoken_text": "याट पर दूसरा चश्मा था ही नहीं—",
-          "spoken_word_count": 7,
-          "estimated_spoken_duration": 2.4,
-          "scene_context": "Close-up of Siddharth's hands opening an empty leather eyeglass case inside his cabin drawer.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of weathered male hands holding open an empty black velvet-lined leather eyeglass case over an open cabin drawer, disappointed worried expression faintly visible in background bokeh, warm tungsten lamp light, zero text, logos, or watermarks."
+          "spoken_text": "भला ऐसा भी कोई बम होता है जो फटे ही ना?",
+          "spoken_word_count": 11,
+          "estimated_spoken_duration": 3.2,
+          "scene_context": "Close-up of the captain scoffing in disbelief while pointing dismissively at the silent iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic portrait still, tight shot of a battle-hardened commander sneering in disbelief, pointing at the silent unlit iron ball resting in the young man's hands, deep shadows on his scarred face, 35mm anamorphic lens, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0008",
-          "spoken_text": "और बिना चश्मे के उन्हें एक अक्षर भी पढ़ना नामुमकिन था।",
-          "spoken_word_count": 11,
-          "estimated_spoken_duration": 3.4,
-          "scene_context": "Over-the-shoulder POV shot showing Siddharth squinting helplessly at completely out-of-focus blurry papers on his desk.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, tight shot of an older man without glasses squinting intently and rubbing his eyes while holding a document at arm's length under a warm brass desk lamp, heavy natural shallow focus rendering the paper completely blurred and unreadable, zero text, logos, or watermarks."
+          "spoken_text": "कप्तान गरज पड़ा, निकल जाओ मेरे तंबू से!",
+          "spoken_word_count": 8,
+          "estimated_spoken_duration": 2.6,
+          "scene_context": "Dramatic wide shot of the captain shouting and pointing toward the open tent flap as the inventor retreats into the dark.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic shot inside the command tent as the furious captain stands towering and pointing toward the open canvas tent exit while the young inventor steps backward clutching the iron sphere in silhouette, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0003",
-      "narration": "ठीक दो घंटे बाद साढ़े ग्यारह बजे निचले डेक के मास्टर केबिन में उनकी लाश मिली। किसी ने पीतल के भारी कंपास से उन पर वार किया था— और टूट चुकी उनकी घड़ी ठीक ग्यारह बजकर दस मिनट पर रुक गई थी।",
-      "word_count": 42,
-      "estimated_duration": 12.9,
+      "narration": "उसने भी हार नहीं मानी। जैसे ही कप्तान की आँख लगी, वो चुपचाप शहर के दरवाज़े से बाहर निकला, और उस लोहे के गोले को दुश्मन के कैंप की तरफ़ लुढ़का दिया।",
+      "word_count": 32,
+      "estimated_duration": 10.0,
       "is_scene_bridge": true,
       "clips": [
         {
           "clip_id": "C0009",
-          "spoken_text": "ठीक दो घंटे बाद साढ़े ग्यारह बजे",
-          "spoken_word_count": 7,
-          "estimated_spoken_duration": 2.3,
-          "scene_context": "Suspenseful shot down a narrow wood-paneled lower-deck yacht corridor illuminated by dim brass sconces.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, moody symmetrical perspective down a narrow polished mahogany lower-deck yacht hallway lined with brass cabin doors and warm wall sconces, gentle sea mist drifting near the floor, tense silent midnight atmosphere, zero text, logos, or watermarks."
+          "spoken_text": "उसने भी हार नहीं मानी।",
+          "spoken_word_count": 5,
+          "estimated_spoken_duration": 1.8,
+          "scene_context": "Close-up of the young inventor's determined eyes in the dark as he grips the iron sphere tightly.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of the young inventor's resolute eyes glowing faintly in warm ember light outside the tent, jaw clenched with quiet determination as he holds the dark iron bomb, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0010",
-          "spoken_text": "निचले डेक के मास्टर केबिन में उनकी लाश मिली।",
-          "spoken_word_count": 9,
-          "estimated_spoken_duration": 2.9,
-          "scene_context": "A shocked yacht steward opening the master cabin door and recoiling in horror at the scene inside.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, medium shot from inside a dark luxury yacht master cabin looking toward the opening doorway where a uniformed steward freezes in pure horror, warm desk lamp casting dramatic shadows across the dark carpet, zero text, logos, or watermarks."
+          "spoken_text": "जैसे ही कप्तान की आँख लगी,",
+          "spoken_word_count": 6,
+          "estimated_spoken_duration": 2.0,
+          "scene_context": "Quiet shot of the captain fast asleep leaning in his chair while the inventor slips past the tent curtain.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dimly lit command tent at midnight showing the exhausted armored captain fast asleep slumped in a wooden chair while the young inventor quietly slips out behind the hanging canvas curtain, cold moonlight and low candle glow, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0011",
-          "spoken_text": "किसी ने पीतल के भारी कंपास से उन पर वार किया था—",
-          "spoken_word_count": 12,
-          "estimated_spoken_duration": 3.6,
-          "scene_context": "Dramatic close-up of a heavy antique brass maritime compass lying knocked over on the cabin carpet.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic noir still, dramatic macro close-up of a heavy vintage solid-brass nautical ship's compass lying fallen on a dark patterned cabin rug beside a wooden desk leg, dramatic low-angle tungsten spotlighting, 35mm film grain, zero text, logos, or watermarks."
+          "spoken_text": "वो चुपचाप शहर के दरवाज़े से बाहर निकला,",
+          "spoken_word_count": 8,
+          "estimated_spoken_duration": 2.5,
+          "scene_context": "Stealthy shot of the inventor squeezing through a heavy wooden fortress side-gate into the foggy night outside.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, atmospheric stealth shot of a lone cloaked figure slipping silently through a cracked-open heavy timber and iron postern gate in a stone fortress wall into thick midnight fog, holding a round dark object, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0012",
-          "spoken_text": "और टूट चुकी उनकी घड़ी ठीक ग्यारह बजकर दस मिनट पर रुक गई थी।",
-          "spoken_word_count": 14,
-          "estimated_spoken_duration": 4.1,
-          "scene_context": "Tight shot of the broken gold watch lying beside Siddharth's lifeless motionless wrist on the floor.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of a smashed gold analog wristwatch with frozen metallic hands beneath spiderweb-cracked glass lying beside a dark suit cuff on mahogany wood, cold blue porthole reflection contrasting with warm lamp light, zero text, logos, or watermarks."
+          "spoken_text": "और उस लोहे के गोले को दुश्मन के कैंप की तरफ़ लुढ़का दिया।",
+          "spoken_word_count": 13,
+          "estimated_spoken_duration": 3.7,
+          "scene_context": "Crouching in tall dark grass outside the enemy perimeter, he gives the iron sphere a firm push down a gentle slope toward campfires.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, low shot from behind tall wild grass at night as a crouched figure pushes a heavy dark iron bomb down a gentle dirt incline toward a sprawling samurai encampment glowing with warm bonfires ahead, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0004",
-      "narration": "केबिन के कोने में रखी तिजोरी खाली पड़ी थी, और मेज पर पैसों के कई कागजात बिखरे थे। समंदर के बीच कातिल कहीं भाग नहीं सकता था— मतलब कातिल याट पर मौजूद चार खास लोगों में से ही एक था।",
+      "narration": "गोला कैंप की एक आग के पास जाकर रुका, और आसपास के सारे पहरेदार जान बचाने को ज़मीन पर कूद पड़े। मगर कई पल बीत गए, कोई धमाका नहीं हुआ। एक सिपाही रेंगकर पास आया, और उसे उठाकर हिलाने लगा।",
       "word_count": 40,
-      "estimated_duration": 12.5,
+      "estimated_duration": 11.8,
       "is_scene_bridge": false,
       "clips": [
         {
           "clip_id": "C0013",
-          "spoken_text": "केबिन के कोने में रखी तिजोरी खाली पड़ी थी,",
+          "spoken_text": "गोला कैंप की एक आग के पास जाकर रुका,",
           "spoken_word_count": 9,
-          "estimated_spoken_duration": 2.9,
-          "scene_context": "A heavy steel cabin wall safe swung wide open and completely emptied in the corner.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, medium close-up of a heavy dark steel wall safe recessed into mahogany cabin paneling swung wide open and completely empty inside, dramatic sidelighting highlighting metallic scratches around the lock, zero text, logos, or watermarks."
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "The heavy iron sphere bumps to a halt right next to a crackling samurai campfire, casting glowing orange reflections on its metal.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, ground-level close-up of a dark pitted iron sphere coming to a dead stop in dirt beside a blazing wooden campfire inside a samurai camp, bright orange flames reflecting on the curved metal, sparks drifting in the air, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0014",
-          "spoken_text": "और मेज पर पैसों के कई कागजात बिखरे थे।",
-          "spoken_word_count": 9,
-          "estimated_spoken_duration": 2.9,
-          "scene_context": "A chaotic wooden cabin desk scattered with crisp legal folders, crisp blank paper sheets, and a toppled wine glass.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, close-up of a mahogany desk surface scattered with disheveled official folders, crisp creamy paper documents, and a tipped crystal wine glass under a glowing brass banker's lamp, moody shadows, zero text, logos, or watermarks."
+          "spoken_text": "और आसपास के सारे पहरेदार जान बचाने को ज़मीन पर कूद पड़े।",
+          "spoken_word_count": 12,
+          "estimated_spoken_duration": 3.4,
+          "scene_context": "Panicked samurai guards dive flat onto the dirt covering their heads and ears in fear of an explosion.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, chaotic motion shot of startled samurai guards in dark armor diving sideways onto the dusty ground with hands pressed over their helmets and ears beside a roaring campfire, kicked-up dust illuminated by orange firelight, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0015",
-          "spoken_text": "समंदर के बीच कातिल कहीं भाग नहीं सकता था—",
+          "spoken_text": "मगर कई पल बीत गए, कोई धमाका नहीं हुआ।",
           "spoken_word_count": 9,
-          "estimated_spoken_duration": 2.9,
-          "scene_context": "Wide shot of endless pitch-black ocean horizon surrounding the glowing yacht deck in thick night fog.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, evocative wide shot from the yacht's stern looking out at endless dark stormy ocean waves stretching to a pitch-black horizon under swirling sea mist, sense of total isolation and entrapment, 35mm anamorphic lens, zero text, logos, or watermarks."
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "Eerie stillness as the guards peek cautiously from the ground at the silent, motionless iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic suspense still, tense wide shot of fallen samurai guards slowly lifting their heads from the dirt in utter confusion, staring at the completely silent, harmless-looking iron sphere resting untouched by the quiet crackling fire, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0016",
-          "spoken_text": "मतलब कातिल याट पर मौजूद चार खास लोगों में से ही एक था।",
-          "spoken_word_count": 13,
-          "estimated_spoken_duration": 3.8,
-          "scene_context": "Intense low-angle shot of the four suspects standing silently across the yacht lounge under dramatic shadows.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic low-angle group shot inside a luxury yacht salon showing three well-dressed men and a woman standing tensely apart in moody amber and midnight-blue lighting, uneasy gazes, zero text, logos, or watermarks."
+          "spoken_text": "एक सिपाही रेंगकर पास आया, और उसे उठाकर हिलाने लगा।",
+          "spoken_word_count": 10,
+          "estimated_spoken_duration": 3.0,
+          "scene_context": "One curious samurai creeps forward, cautiously lifts the heavy iron ball, and shakes it near his ear.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, medium shot of a curious armored samurai kneeling by the campfire, holding the heavy soot-black iron sphere with both hands near his ear and tilting his head suspiciously as other guards watch cautiously in the background, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0005",
-      "narration": "पहले थे बिजनेस पार्टनर विक्रम, जिन्हें सिद्धार्थ कल सुबह कंपनी से बाहर करने वाले थे। विक्रम के जूते और पैंट खारे पानी से भीगे मिले— पर उन्होंने कहा, ग्यारह दस पर वह ऊपरी डेक पर हवा खाने गए थे।",
-      "word_count": 39,
-      "estimated_duration": 12.3,
-      "is_scene_bridge": true,
+      "narration": "ये फुस्स था, मगर इतना कसकर बंद था कि अंदर ज़रूर कुछ कीमती होगा। उसने पूरी ताक़त से अपनी तलवार दे मारी, और तलवार बीच से टूट गई! देखते ही देखते पूरा कैंप वहाँ इकट्ठा हो गया, और सब शर्तें लगाने लगे कि कौन इसे तोड़ पाएगा।",
+      "word_count": 47,
+      "estimated_duration": 13.6,
+      "is_scene_bridge": false,
       "clips": [
         {
           "clip_id": "C0017",
-          "spoken_text": "पहले थे बिजनेस पार्टनर विक्रम,",
-          "spoken_word_count": 5,
-          "estimated_spoken_duration": 1.8,
-          "scene_context": "Guarded close-up of Vikram, a sharp 45-year-old corporate partner in a dark turtleneck and blazer.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, tight portrait of a sharp-featured 45-year-old Indian businessman wearing a dark turtleneck under a tailored charcoal blazer, beads of sweat and sea mist on brow, guarded intense expression in moody amber light, zero text, logos, or watermarks."
+          "spoken_text": "ये फुस्स था, मगर इतना कसकर बंद था कि अंदर ज़रूर कुछ कीमती होगा।",
+          "spoken_word_count": 14,
+          "estimated_spoken_duration": 4.0,
+          "scene_context": "Extreme close-up of the sealed iron seam as the soldier inspects it greedily in warm firelight.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, tight close-up of the soldier's rough hands turning the heavily riveted, tightly sealed iron ball in glowing firelight, curious greedy glint in his eyes reflected from the campfire, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0018",
-          "spoken_text": "जिन्हें सिद्धार्थ कल सुबह कंपनी से बाहर करने वाले थे।",
-          "spoken_word_count": 10,
-          "estimated_spoken_duration": 3.2,
-          "scene_context": "Tense memory shot of Siddharth sliding a termination folder across a glass boardroom table toward a furious Vikram.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic drama still, tense confrontation inside a glass-walled yacht lounge where an older man pushes a leather folder sternly across a table while a younger partner clenches his jaw in suppressed rage, moody warm-cool contrast, zero text, logos, or watermarks."
+          "spoken_text": "उसने पूरी ताक़त से अपनी तलवार दे मारी, और तलवार बीच से टूट गई!",
+          "spoken_word_count": 14,
+          "estimated_spoken_duration": 4.0,
+          "scene_context": "Dynamic freeze-frame of a samurai katana striking the iron sphere with sparks flying as the steel blade snaps in half.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, dramatic close-up impact shot of a curved steel katana slamming into the iron sphere on the dirt, bright orange sparks bursting at contact as the katana blade snaps cleanly in half mid-air, high shutter speed freeze frame, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0019",
-          "spoken_text": "विक्रम के जूते और पैंट खारे पानी से भीगे मिले—",
-          "spoken_word_count": 10,
-          "estimated_spoken_duration": 3.2,
-          "scene_context": "Low close-up of Vikram's wet leather loafers and soaked trouser cuffs leaving salty water puddles on the carpet.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, low-angle close-up of sleek black leather loafers and dark trouser hems visibly soaked with glistening saltwater droplets standing on dry cream yacht carpeting, ominous dramatic sidelighting, zero text, logos, or watermarks."
+          "spoken_text": "देखते ही देखते पूरा कैंप वहाँ इकट्ठा हो गया,",
+          "spoken_word_count": 9,
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "Dense crowd of dozens of curious samurai warriors pressing tightly in a circle around the mysterious iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic crowd still, high-angle shot inside the samurai camp showing dozens of armored warriors crowding shoulder-to-shoulder in a tight excited ring around a flickering bonfire, all staring down at the mysterious iron sphere in the center, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0020",
-          "spoken_text": "पर उन्होंने कहा, ग्यारह दस पर वह ऊपरी डेक पर हवा खाने गए थे।",
-          "spoken_word_count": 14,
-          "estimated_spoken_duration": 4.1,
-          "scene_context": "Vikram standing alone by the spray-soaked bow railing on the open upper deck at night.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, medium shot of a man in a dark blazer standing near the wet bow railing of the yacht's upper open deck at night as cold ocean spray splashes upward past the hull in moonlight, hair blown by sea wind, zero text, logos, or watermarks."
+          "spoken_text": "और सब शर्तें लगाने लगे कि कौन इसे तोड़ पाएगा।",
+          "spoken_word_count": 10,
+          "estimated_spoken_duration": 2.9,
+          "scene_context": "Samurai soldiers laughing, gesturing, and placing coins and bets in excitement around the circle.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, lively close-to-medium shot of rowdy samurai warriors grinning, shouting, and tossing small bronze coins onto a cloth on the ground in playful wagering around the campfire at night, warm dramatic contrast, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0006",
-      "narration": "दूसरी थीं पत्नी नताशा, जिनका लाखों का घपला सिद्धार्थ पकड़ चुके थे। उनकी गर्दन पर ताजी खरोंच का निशान था, पर नताशा बोलीं कि वह ग्यारह बजे से बगल वाले केबिन में सो रही थीं।",
-      "word_count": 35,
-      "estimated_duration": 11.3,
-      "is_scene_bridge": true,
+      "narration": "एक के बाद एक कई योद्धा उस पर वार करते रहे। आख़िर उस लोहे के गोले के अंदर था क्या? दरअसल, इस हथियार का नाम था फ्लाइंग थंडर। इसके भीतर लकड़ी की एक छोटी नली पर बाती धागे की चरखी की तरह लिपटी थी।",
+      "word_count": 44,
+      "estimated_duration": 12.9,
+      "is_scene_bridge": false,
       "clips": [
         {
           "clip_id": "C0021",
-          "spoken_text": "दूसरी थीं पत्नी नताशा,",
-          "spoken_word_count": 4,
-          "estimated_spoken_duration": 1.6,
-          "scene_context": "Glamorous yet nervous close-up of Natasha, a 36-year-old woman in a dark evening dress.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, close-up portrait of a glamorous 36-year-old Indian woman wearing a sleek black velvet evening gown and pearl earrings, anxious flickering eyes in warm cabin candlelight, 35mm film grain, zero text, logos, or watermarks."
+          "spoken_text": "एक के बाद एक कई योद्धा उस पर वार करते रहे।",
+          "spoken_word_count": 11,
+          "estimated_spoken_duration": 3.1,
+          "scene_context": "Action shot of another warrior swinging a heavy wooden club onto the stubborn iron sphere while others cheer.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, low-angle shot of an armored samurai swinging a heavy iron-studded war club downward at the dark sphere while cheering soldiers lean in from all sides under torchlight, sparks and dust flying, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0022",
-          "spoken_text": "जिनका लाखों का घपला सिद्धार्थ पकड़ चुके थे।",
-          "spoken_word_count": 8,
+          "spoken_text": "आख़िर उस लोहे के गोले के अंदर था क्या?",
+          "spoken_word_count": 9,
           "estimated_spoken_duration": 2.7,
-          "scene_context": "Close-up of luxury jewelry boxes, bank statements, and an angry male hand slamming them down.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic close-up of an open velvet jewelry box overflowing with diamond bracelets beside crumpled paper bank folders slammed onto a mahogany table under stark overhead light, tense mood, zero text, logos, or watermarks."
+          "scene_context": "Mysterious macro shot of the dented iron shell glowing softly in firelight, hinting at a hidden mechanism inside.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic macro shot of the heavily dented dark iron sphere resting on trampled earth, warm firelight casting sharp highlights over sword scratches on the shell, deep moody shadows, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0023",
-          "spoken_text": "उनकी गर्दन पर ताजी खरोंच का निशान था,",
+          "spoken_text": "दरअसल, इस हथियार का नाम था फ्लाइंग थंडर।",
           "spoken_word_count": 8,
-          "estimated_spoken_duration": 2.7,
-          "scene_context": "Tight close-up of Natasha's collarbone and neck showing a faint fresh red scratch as she touches it nervously.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, tight side-angle close-up of a woman's neck and collarbone illuminated by warm lamp light revealing a subtle fresh red scratch mark near a thin gold necklace, delicate nervous fingertips hovering near it, shallow depth of field, zero text, logos, or watermarks."
+          "estimated_spoken_duration": 2.6,
+          "scene_context": "Atmospheric cutaway-style dramatic studio shot of an ancient black-powder iron bomb device resting on dark wood.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic moody close-up of an ancient East Asian iron casing bomb sitting beside raw black gunpowder granules and hemp cord on a dark wooden workbench under a single warm candle glow, museum-grade realism, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0024",
-          "spoken_text": "पर नताशा बोलीं कि वह ग्यारह बजे से बगल वाले केबिन में सो रही थीं।",
-          "spoken_word_count": 15,
-          "estimated_spoken_duration": 4.3,
-          "scene_context": "Natasha lying curled under silk sheets in the adjacent luxury cabin with eyes shut in dim moonlight.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, medium shot inside a dimly lit luxury yacht guest cabin showing a woman lying sideways under dark silk bedding, cold moonlight filtering through a round brass porthole onto her face, quiet sleeping pose, zero text, logos, or watermarks."
+          "spoken_text": "इसके भीतर लकड़ी की एक छोटी नली पर बाती धागे की चरखी की तरह लिपटी थी।",
+          "spoken_word_count": 16,
+          "estimated_spoken_duration": 4.5,
+          "scene_context": "Macro close-up of a small carved wooden hollow spool tightly coiled round and round with thick braided hemp fuse cord.",
+          "image_prompt": "Vertical 9:16 photorealistic macro still, extreme close-up of a small carved bamboo and hardwood tube coiled tightly in neat spiral layers with braided dark hemp fuse cord like thread on a wooden spool, surrounded by coarse black gunpowder grains in warm tungsten light, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0007",
-      "narration": "तीसरा था याट का शेफ आर्यन, जिसे सिद्धार्थ ने स्मगलिंग करते रंगे हाथों पकड़ा था। आर्यन के सफेद एप्रन पर गहरा लाल दाग मिला— पर उसका दावा था कि वह किचन में चेरी सॉस बना रहा था।",
-      "word_count": 37,
-      "estimated_duration": 11.7,
-      "is_scene_bridge": true,
+      "narration": "यानी कुछ ही सेकंड में जल जाने के बजाय, चिंगारी तब से लगातार उसी नली के चारों तरफ़ घूम-घूमकर रेंग रही थी। दुश्मन की पूरी भीड़ अनजाने में उसी मौत के गोले को घेरकर खड़ी थी, और अंदर भरा बारूद बस एक चिंगारी के इंतज़ार में था।",
+      "word_count": 47,
+      "estimated_duration": 13.7,
+      "is_scene_bridge": false,
       "clips": [
         {
           "clip_id": "C0025",
-          "spoken_text": "तीसरा था याट का शेफ आर्यन,",
-          "spoken_word_count": 6,
-          "estimated_spoken_duration": 2.1,
-          "scene_context": "Intense close-up of Aryan, a rugged 32-year-old chef in a crisp white chef jacket looking cornered.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, tight portrait of a rugged 32-year-old Indian yacht chef wearing a white double-breasted chef coat with rolled sleeves, tense wary expression beneath cool stainless-steel kitchen lighting, 35mm film grain, zero text, logos, or watermarks."
+          "spoken_text": "यानी कुछ ही सेकंड में जल जाने के बजाय,",
+          "spoken_word_count": 9,
+          "estimated_spoken_duration": 2.7,
+          "scene_context": "Macro shot of a glowing red ember creeping slowly along one coil of braided hemp fuse.",
+          "image_prompt": "Vertical 9:16 photorealistic macro still, intense close-up of a tiny glowing orange-red ember slowly smoldering along a tightly wound spiral of braided rope fuse in dark interior shadows, delicate curl of gray smoke rising, shallow depth of field, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0026",
-          "spoken_text": "जिसे सिद्धार्थ ने स्मगलिंग करते रंगे हाथों पकड़ा था।",
-          "spoken_word_count": 9,
-          "estimated_spoken_duration": 2.9,
-          "scene_context": "Shadowy flashback shot of a secret hidden compartment beneath a galley crate filled with wrapped packages.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic noir still, moody low-light close-up inside a yacht storage galley showing a pried-open wooden crate revealing suspicious tightly wrapped dark parcels hidden beneath kitchen supplies, harsh flashlight beam slicing through shadows, zero text, logos, or watermarks."
+          "spoken_text": "चिंगारी तब से लगातार उसी नली के चारों तरफ़ घूम-घूमकर रेंग रही थी।",
+          "spoken_word_count": 13,
+          "estimated_spoken_duration": 3.8,
+          "scene_context": "Close-up of the burning spark tracing around the coiled wooden spool just millimeters away from the dark powder chamber.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic macro still, tight shot of the glowing smoldering fuse spark creeping around the final spiral turns of the small wooden tube inside a dark iron cavity, faint ember light illuminating nearby iron walls and powder dust, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0027",
-          "spoken_text": "आर्यन के सफेद एप्रन पर गहरा लाल दाग मिला—",
-          "spoken_word_count": 9,
-          "estimated_spoken_duration": 2.9,
-          "scene_context": "Tight close-up of a stark dark crimson splash stained across the chest of Aryan's white cotton apron.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, tight dramatic close-up of a crisp white cotton chef apron splattered with a suspicious dark crimson red stain across the front pocket, stark clinical contrast under overhead steel kitchen light, shallow depth of field, zero text, logos, or watermarks."
+          "spoken_text": "दुश्मन की पूरी भीड़ अनजाने में उसी मौत के गोले को घेरकर खड़ी थी,",
+          "spoken_word_count": 14,
+          "estimated_spoken_duration": 4.0,
+          "scene_context": "Wide shot of the oblivious cheering crowd of samurai packed tightly around the ticking iron sphere at night.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, dramatic wide-angle shot of hundreds of laughing armored samurai crowded tightly shoulder-to-shoulder around the central bonfire staring excitedly at the iron bomb on the ground, completely unaware of the impending blast, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0028",
-          "spoken_text": "पर उसका दावा था कि वह किचन में चेरी सॉस बना रहा था।",
-          "spoken_word_count": 13,
-          "estimated_spoken_duration": 3.8,
-          "scene_context": "Aryan stirring a bubbling copper saucepan of dark red berry reduction in the polished yacht galley.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, medium shot inside a compact sleek stainless-steel yacht galley kitchen showing a chef stirring dark glossy red cherry reduction simmering in a copper saucepan over a stove, subtle steam rising in warm under-cabinet light, zero text, logos, or watermarks."
+          "spoken_text": "और अंदर भरा बारूद बस एक चिंगारी के इंतज़ार में था।",
+          "spoken_word_count": 11,
+          "estimated_spoken_duration": 3.2,
+          "scene_context": "Extreme close-up of the final millimeter of burning fuse touching a pile of dark black gunpowder.",
+          "image_prompt": "Vertical 9:16 photorealistic macro thriller still, razor-sharp extreme close-up of a bright glowing spark on the last charred tip of hemp cord poised a fraction of a millimeter above dense coarse black gunpowder grains in total darkness, extreme tension, zero text, logos, or watermarks."
         }
       ]
     },
     {
       "beat_id": "B0008",
-      "narration": "चौथे थे सलाहकार डॉक्टर राजीव, जिनकी जालसाजी सिद्धार्थ को पता चल चुकी थी। राजीव ने शांत आवाज में कहा कि ग्यारह आठ पर उन्होंने सिद्धार्थ को लैंप के नीचे बारीक अक्षरों वाला कॉन्ट्रैक्ट पढ़ते देखा था।",
-      "word_count": 36,
-      "estimated_duration": 11.4,
+      "narration": "तभी कैंप का सबसे भीमकाय योद्धा आगे आया, और उसने भारी लोहे का हथौड़ा अपने सिर के ऊपर उठाया। जैसे ही वो हथौड़ा नीचे मारने वाला था, वो रेंगती हुई चिंगारी आख़िरकार बारूद तक पहुँच ही गई!",
+      "word_count": 37,
+      "estimated_duration": 11.3,
       "is_scene_bridge": true,
       "clips": [
         {
           "clip_id": "C0029",
-          "spoken_text": "चौथे थे सलाहकार डॉक्टर राजीव,",
-          "spoken_word_count": 5,
-          "estimated_spoken_duration": 1.8,
-          "scene_context": "Composed, reassuring close-up of Dr. Rajeev, a polite 50-year-old advisor in a tweed jacket.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, close-up portrait of a calm dignified 50-year-old Indian man in a classic brown tweed jacket and silk tie, composed polite expression and steady eyes in warm lounge light, subtle shadow across half his face, 35mm film grain, zero text, logos, or watermarks."
+          "spoken_text": "तभी कैंप का सबसे भीमकाय योद्धा आगे आया,",
+          "spoken_word_count": 8,
+          "estimated_spoken_duration": 2.5,
+          "scene_context": "A massive, towering samurai warrior parts the crowd and steps up menacingly into the firelight.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic still, imposing low-angle shot of a huge broad-shouldered samurai warrior in heavy dark armor stepping through the parting crowd into bright orange firelight, confident grim smirk on his face, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0030",
-          "spoken_text": "जिनकी जालसाजी सिद्धार्थ को पता चल चुकी थी।",
-          "spoken_word_count": 8,
-          "estimated_spoken_duration": 2.6,
-          "scene_context": "Close-up of forged legal seals, wax stamps, and duplicate documents under a magnifying glass.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic still, macro shot of thick legal contract pages, a brass magnifying glass, and tampered wax seals resting on a dark leather blotter under stark dramatic lamp light, tense investigative atmosphere, zero text, logos, or watermarks."
+          "spoken_text": "और उसने भारी लोहे का हथौड़ा अपने सिर के ऊपर उठाया।",
+          "spoken_word_count": 11,
+          "estimated_spoken_duration": 3.2,
+          "scene_context": "Heroic low-angle silhouette of the giant warrior hoisting a massive heavy iron sledgehammer high above his head.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic low-angle shot of the colossal samurai gripping a massive heavy iron war-hammer raised high above his helmeted head against the dark night sky, firelight rim-lighting his muscles and armor while cheering troops watch, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0031",
-          "spoken_text": "राजीव ने शांत आवाज में कहा कि ग्यारह आठ पर",
-          "spoken_word_count": 10,
-          "estimated_spoken_duration": 3.1,
-          "scene_context": "POV shot of someone peering subtly through the narrow gap of a half-open mahogany cabin door.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, tense POV shot peeking through a narrow crack of a partially open mahogany yacht cabin door into a warmly lit private study, shallow depth of field framing the brass door handle in the foreground, zero text, logos, or watermarks."
+          "spoken_text": "जैसे ही वो हथौड़ा नीचे मारने वाला था,",
+          "spoken_word_count": 8,
+          "estimated_spoken_duration": 2.4,
+          "scene_context": "Split-second tension close-up as the warrior strains to swing the heavy hammer downward toward the iron ball.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic action still, intense split-second close-up of the giant warrior gritting his teeth as his arms begin swinging the massive iron hammer downward toward the small dark sphere on the ground below, dramatic torchlit suspense, zero text, logos, or watermarks."
         },
         {
           "clip_id": "C0032",
-          "spoken_text": "उन्होंने सिद्धार्थ को लैंप के नीचे बारीक अक्षरों वाला कॉन्ट्रैक्ट पढ़ते देखा था।",
-          "spoken_word_count": 13,
-          "estimated_spoken_duration": 3.9,
-          "scene_context": "Staged flashback view from behind of Siddharth sitting under a warm desk lamp holding crisp white contract sheets up close to read.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic film still, three-quarter view from slightly behind of an older silver-haired man sitting at his yacht cabin desk beneath a glowing amber banker's lamp holding crisp white document pages up closely as if reading intently, face kept mostly in profile shadow, zero text, logos, or watermarks."
-        }
-      ]
-    },
-    {
-      "beat_id": "B0009",
-      "narration": "चार संदिग्ध, चार सबूत, और हर किसी के पास अपनी कहानी। लेकिन एक छोटी सी बारीकी असली कातिल को बेनकाब करती है— तो ध्यान से सोचिए और कमेंट में बताइए— असली कातिल कौन है?",
-      "word_count": 34,
-      "estimated_duration": 10.9,
-      "is_scene_bridge": false,
-      "clips": [
-        {
-          "clip_id": "C0033",
-          "spoken_text": "चार संदिग्ध, चार सबूत,",
-          "spoken_word_count": 4,
-          "estimated_spoken_duration": 1.6,
-          "scene_context": "Rapid dramatic close-up of the four physical clues: wet shoes, neck scratch, stained apron, and desk documents.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic noir still, moody dramatic tabletop still life arranging a damp dark shoe edge, pearl necklace, stained white cloth fold, and brass compass beside the smashed wristwatch under a stark overhead spotlight, deep shadows, zero text, logos, or watermarks."
-        },
-        {
-          "clip_id": "C0034",
-          "spoken_text": "और हर किसी के पास अपनी कहानी।",
-          "spoken_word_count": 7,
-          "estimated_spoken_duration": 2.3,
-          "scene_context": "Close-up of the four suspects standing motionless in a half-circle inside the shadowy salon.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, dramatic medium shot inside the yacht lounge showing the four suspects—corporate partner, glamorous wife, chef, and tweed-jacket advisor—standing silently in dim amber shadows with cold blue ocean light behind them, zero text, logos, or watermarks."
-        },
-        {
-          "clip_id": "C0035",
-          "spoken_text": "लेकिन एक छोटी सी बारीकी असली कातिल को बेनकाब करती है—",
-          "spoken_word_count": 11,
-          "estimated_spoken_duration": 3.4,
-          "scene_context": "Haunting dark underwater shot of Siddharth's forgotten prescription glasses resting silently on the ocean floor—or sinking into blue abyss.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic thriller still, haunting underwater shot looking down into deep dark navy ocean water as a pair of horn-rimmed eyeglasses sinks slowly through faint moonbeams and tiny air bubbles into the abyss, poetic subtle visual clue, zero text, logos, or watermarks."
-        },
-        {
-          "clip_id": "C0036",
-          "spoken_text": "तो ध्यान से सोचिए और कमेंट में बताइए— असली कातिल कौन है?",
-          "spoken_word_count": 12,
-          "estimated_spoken_duration": 3.6,
-          "scene_context": "Symmetrical chilling portrait of all four suspects staring intensely into the camera in dark yacht shadows.",
-          "image_prompt": "Vertical 9:16 photorealistic cinematic mystery still, gripping symmetrical dramatic portrait of the four suspects standing shoulder to shoulder in deep shadow inside the luxury yacht salon, staring straight into the camera lens with cold unreadable expressions as ocean mist drifts outside dark glass, zero text, logos, or watermarks."
+          "spoken_text": "वो रेंगती हुई चिंगारी आख़िरकार बारूद तक पहुँच ही गई!",
+          "spoken_word_count": 10,
+          "estimated_spoken_duration": 3.2,
+          "scene_context": "Blinding orange-white flash of gunpowder igniting from the center of the iron sphere right beneath the descending hammer.",
+          "image_prompt": "Vertical 9:16 photorealistic cinematic explosion still, dramatic split-second flash of blinding fiery orange-white light erupting from cracking seams of the iron bomb right on the camp ground as the heavy hammer freezes inches above it, shockwave dust ring and flying embers, zero text, logos, or watermarks."
         }
       ]
     }

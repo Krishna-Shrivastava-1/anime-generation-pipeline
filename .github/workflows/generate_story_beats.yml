@@ -56,14 +56,6 @@ jobs:
           ref: main
           fetch-depth: 0
 
-
-
-
-
-
-
-
-
       - name: Set up Python
         uses: actions/setup-python@v5
         uses: actions/setup-python@v5
@@ -201,7 +193,6 @@ jobs:
                   page.screenshot(path=str(DEBUG_DIR / f"{name}.png"), full_page=True, timeout=10000)
                   (DEBUG_DIR / f"{name}.html").write_text(page.content(), encoding="utf-8")
                   log(f"Snapshot taken: {name}")
-
               except Exception as e:
                   log(f"Snapshot failed: {e}")
 
@@ -251,84 +242,12 @@ jobs:
               box.fill("")
               page.wait_for_timeout(100)
 
-
               try:
                   cdp = context.new_cdp_session(page)
                   cdp.send("Input.insertText", {"text": text})
                   cdp.detach()
               except Exception:
                   box.fill(text)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
               page.wait_for_timeout(500)
               try:
@@ -954,8 +873,6 @@ jobs:
 
       - name: Commit and Push Story Assets
         if: always()
-
-
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
